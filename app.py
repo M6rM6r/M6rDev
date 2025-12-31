@@ -179,11 +179,11 @@ PORTFOLIO = {
         {
             'id': 1,
             'title': 'wassistant.site',
-            'description': 'Advanced assistant platform',
+            'description': 'WhatsApp AI Assistant Platform - Intelligent automation for seamless communication',
             'category': 'Web App',
-            'image': 'https://via.placeholder.com/400x300',
+            'image': 'https://wassistant.site/static/cover.png',
             'link': 'https://wassistant.site/',
-            'tags': ['Python', 'Flask', 'AI']
+            'tags': ['Python', 'Flask', 'AI', 'WhatsApp']
         },
         {
             'id': 2,

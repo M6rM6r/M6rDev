@@ -32,6 +32,16 @@ body {
     padding: 0 20px;
 }
 
+h2, h3, .section-title {
+    text-align: center !important;
+    display: block !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
 /* Navbar */
 .navbar {
     background-color: #000000;
@@ -121,7 +131,18 @@ body {
     color: var(--primary-green);
     margin-bottom: 0.5rem;
     text-shadow: 0 0 20px var(--primary-green), 0 0 40px var(--purple-accent);
-    animation: glow 2s ease-in-out infinite;
+    animation: glow 2s ease-in-out infinite, fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .hero-subtitle {
@@ -129,6 +150,12 @@ body {
     color: var(--purple-accent);
     margin-bottom: 1rem;
     text-shadow: 0 0 10px var(--purple-accent);
+    animation: fadeInUp 1.2s ease-out;
+    transition: all 0.3s ease;
+}
+
+.hero-subtitle:hover {
+    text-shadow: 0 0 20px var(--purple-accent), 0 0 30px var(--purple-accent);
 }
 
 .hero-bio {
@@ -191,15 +218,20 @@ body {
 .services {
     padding: 80px 20px;
     background-color: #000000;
+    text-align: center;
 }
 
 .section-title {
     font-size: clamp(2rem, 6vw, 2.5rem);
-    text-align: center;
+    text-align: center !important;
     margin-bottom: 3rem;
+    margin-left: auto;
+    margin-right: auto;
     color: var(--purple-accent);
     text-shadow: 0 0 15px var(--purple-accent);
     position: relative;
+    width: 100%;
+    display: block;
 }
 
 .section-title::after {
@@ -263,6 +295,7 @@ body {
 .portfolio {
     padding: 80px 20px;
     background-color: #000000;
+    text-align: center;
 }
 
 .gallery {
@@ -909,11 +942,14 @@ body {
     .gallery {
         grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
         gap: 1rem;
+        justify-items: center;
     }
 
     .services-grid {
         grid-template-columns: 1fr;
         gap: 1rem;
+        max-width: 500px;
+        margin: 0 auto;
     }
 
     .service-card {
@@ -937,6 +973,9 @@ body {
     .stats-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 1rem;
+        justify-items: center;
+        max-width: 500px;
+        margin: 0 auto;
     }
 }
 
@@ -947,6 +986,13 @@ body {
 
     .container {
         padding: 0 15px;
+        text-align: center;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+        margin: 0 auto;
     }
 
     .nav-links {

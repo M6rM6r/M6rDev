@@ -3,12 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}M6r - Softwares Production{% endblock %}</title>
-    <meta name="description" content="Professional software development services - Web, Mobile, AI Integration">
-    <meta name="keywords" content="Python, Flask, JavaScript, Web Development, Mobile Apps">
-    <meta property="og:title" content="M6r - Softwares Production">
-    <meta property="og:description" content="Professional software development services">
+    <title>{% block title %}M6r - Software Producer | AI & Web Solutions{% endblock %}</title>
+    <meta name="description" content="Matar al Matar - Professional software development, AI integration, and web solutions. Building digital experiences with cutting-edge technology.">
+    <meta name="keywords" content="Python, Flask, JavaScript, AI, WhatsApp Automation, Web Development, Mobile Apps, Software Producer, Matar al Matar">
+    <meta name="author" content="Matar al Matar">
+    <meta property="og:title" content="M6r - Software Producer">
+    <meta property="og:description" content="Building digital experiences with cutting-edge technology">
+    <meta property="og:image" content="https://m6r.site/static/og-image.png">
+    <meta property="og:url" content="https://m6r.site">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="M6r - Software Producer">
+    <meta name="twitter:description" content="Building digital experiences with cutting-edge technology">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
 </head>
 <body>
     <nav class="navbar">
@@ -16,21 +25,14 @@
             <div class="logo">
                 <a href="/">m6r.site</a>
             </div>
-            <ul class="nav-links">
-                <li><a href="/" class="nav-link">Home</a></li>
-                <li><a href="#services" class="nav-link">Services</a></li>
-                <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
-                <li><a href="#pricing" class="nav-link">Pricing</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
         </div>
     </nav>
 
     {% block content %}{% endblock %}
 
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
+        <div class="container" style="text-align: center;">
+            <div class="footer-content" style="justify-content: center;">
                 <div class="footer-section">
                     <h3>Matar al Matar</h3>
                     <p>Software Producer</p>
