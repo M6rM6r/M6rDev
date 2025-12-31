@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Our Services - M6r{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <div class="container">
+        <h1 class="page-title">Our Services</h1>
+        <p class="page-subtitle">Comprehensive software solutions tailored to your needs</p>
+    </div>
+</div>
+
+<section class="services-detail">
+    <div class="container">
+        <div class="services-expanded">
+            {% for service in portfolio.services %}
+            <div class="service-detail-card">
+                <div class="service-icon-large">{{ service.icon }}</div>
+                <h3>{{ service.title }}</h3>
+                <p class="service-description">{{ service.description }}</p>
+                <div class="service-features-list">
+                    <h4>Key Features:</h4>
+                    <ul>
+                        {% for feature in service.features %}
+                        <li>✓ {{ feature }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="service-process">
+    <div class="container">
+        <h2 class="section-title">Our Process</h2>
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h3>Discovery</h3>
+                <p>Understand your needs and goals</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h3>Planning</h3>
+                <p>Create detailed project roadmap</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h3>Development</h3>
+                <p>Build high-quality solutions</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h3>Testing</h3>
+                <p>Rigorous QA and optimization</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">5</div>
+                <h3>Deployment</h3>
+                <p>Launch to production</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">6</div>
+                <h3>Support</h3>
+                <p>Ongoing maintenance & updates</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

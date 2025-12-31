@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - M6r</title>
+    <meta name="description" content="Professional software development services - Web, Mobile, AI Integration">
+    <meta name="keywords" content="Python, Flask, JavaScript, Web Development, Mobile Apps">
+    <meta property="og:title" content="M6r - Softwares Production">
+    <meta property="og:description" content="Professional software development services">
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="/">m6r.site</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    
+<div class="page-hero">
+    <div class="container">
+        <h1 class="page-title">Our Services</h1>
+        <p class="page-subtitle">Comprehensive software solutions tailored to your needs</p>
+    </div>
+</div>
+
+<section class="services-detail">
+    <div class="container">
+        <div class="services-expanded">
+            
+            <div class="service-detail-card">
+                <div class="service-icon-large">⚡</div>
+                <h3>Web Development</h3>
+                <p class="service-description">Modern web applications</p>
+                <div class="service-features-list">
+                    <h4>Key Features:</h4>
+                    <ul>
+                        
+                        <li>✓ React</li>
+                        
+                        <li>✓ Flask</li>
+                        
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="service-detail-card">
+                <div class="service-icon-large">🤖</div>
+                <h3>AI Integration</h3>
+                <p class="service-description">ML solutions</p>
+                <div class="service-features-list">
+                    <h4>Key Features:</h4>
+                    <ul>
+                        
+                        <li>✓ ML Models</li>
+                        
+                        <li>✓ NLP</li>
+                        
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="service-detail-card">
+                <div class="service-icon-large">📱</div>
+                <h3>Mobile Apps</h3>
+                <p class="service-description">Cross-platform apps</p>
+                <div class="service-features-list">
+                    <h4>Key Features:</h4>
+                    <ul>
+                        
+                        <li>✓ iOS</li>
+                        
+                        <li>✓ Android</li>
+                        
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="service-detail-card">
+                <div class="service-icon-large">🔧</div>
+                <h3>Custom Tools</h3>
+                <p class="service-description">Tailored solutions</p>
+                <div class="service-features-list">
+                    <h4>Key Features:</h4>
+                    <ul>
+                        
+                        <li>✓ APIs</li>
+                        
+                        <li>✓ Automation</li>
+                        
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="service-detail-card">
+                <div class="service-icon-large">🎨</div>
+                <h3>UI/UX Design</h3>
+                <p class="service-description">Modern interface design</p>
+                <div class="service-features-list">
+                    <h4>Key Features:</h4>
+                    <ul>
+                        
+                        <li>✓ Figma</li>
+                        
+                        <li>✓ Prototyping</li>
+                        
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="service-detail-card">
+                <div class="service-icon-large">☁️</div>
+                <h3>Cloud &amp; DevOps</h3>
+                <p class="service-description">Deployment management</p>
+                <div class="service-features-list">
+                    <h4>Key Features:</h4>
+                    <ul>
+                        
+                        <li>✓ Docker</li>
+                        
+                        <li>✓ CI/CD</li>
+                        
+                    </ul>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<section class="service-process">
+    <div class="container">
+        <h2 class="section-title">Our Process</h2>
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h3>Discovery</h3>
+                <p>Understand your needs and goals</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h3>Planning</h3>
+                <p>Create detailed project roadmap</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h3>Development</h3>
+                <p>Build high-quality solutions</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h3>Testing</h3>
+                <p>Rigorous QA and optimization</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">5</div>
+                <h3>Deployment</h3>
+                <p>Launch to production</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">6</div>
+                <h3>Support</h3>
+                <p>Ongoing maintenance & updates</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Matar al Matar</h3>
+                    <p>Software Producer</p>
+                    <p class="footer-contact">📧 www@m6r.site</p>
+                    <p class="footer-contact">📱 +966 559 707 955</p>
+                    <p class="footer-contact">🌐 www.m6r.site</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="/">Home</a>
+                    <a href="/about">About</a>
+                    <a href="/#portfolio">Portfolio</a>
+                    <a href="/contact">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <a href="https://github.com" target="_blank">GitHub</a>
+                    <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+                    <a href="https://twitter.com" target="_blank">Twitter</a>
+                    <a href="https://wa.me/966559707955" target="_blank">WhatsApp</a>
+                </div>
+            </div>
+            <p class="footer-bottom">&copy; 2025 Matar al Matar - m6r.site. All rights reserved.</p>
+            <p class="cyber-text">[ SYSTEM ONLINE ]</p>
+        </div>
+    </footer>
+
+    <script src="static/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.title }} - Portfolio{% endblock %}
+
+{% block content %}
+<div class="project-detail">
+    <div class="container">
+        <a href="/" class="back-link">&larr; Back to Portfolio</a>
+        
+        <div class="project-hero">
+            <img src="{{ project.image }}" alt="{{ project.title }}" class="project-image">
+        </div>
+
+        <div class="project-content">
+            <h1 class="project-title">{{ project.title }}</h1>
+            <p class="project-category">{{ project.category }}</p>
+            
+            <p class="project-description">{{ project.description }}</p>
+            
+            <div class="project-tags">
+                {% for tag in project.tags %}
+                <span class="tag">{{ tag }}</span>
+                {% endfor %}
+            </div>
+
+            {% if project.link != '#' %}
+            <a href="{{ project.link }}" target="_blank" class="project-link">Visit Live Project →</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

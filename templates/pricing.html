@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Pricing - M6r{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <div class="container">
+        <h1 class="page-title">Pricing Plans</h1>
+        <p class="page-subtitle">Flexible packages for every budget</p>
+    </div>
+</div>
+
+<section class="pricing-section">
+    <div class="container">
+        <div class="pricing-grid">
+            {% for plan in portfolio.pricing_plans %}
+            <div class="pricing-card {% if plan.get('popular') %}popular{% endif %}">
+                {% if plan.get('popular') %}
+                <div class="popular-badge">Most Popular</div>
+                {% endif %}
+                <h3 class="plan-name">{{ plan.name }}</h3>
+                <div class="plan-price">
+                    {% if plan.price == 'Custom' %}
+                        <span class="price-text">{{ plan.price }}</span>
+                    {% else %}
+                        <span class="price-amount">{{ plan.price }}</span>
+                        <span class="price-currency">{{ plan.currency }}</span>
+                    {% endif %}
+                    <span class="price-duration">{{ plan.duration }}</span>
+                </div>
+                <p class="best-for">{{ plan.best_for }}</p>
+                <ul class="features-list">
+                    {% for feature in plan.features %}
+                    <li>
+                        <span class="checkmark">✓</span>
+                        {{ feature }}
+                    </li>
+                    {% endfor %}
+                </ul>
+                <button class="plan-btn {% if plan.get('popular') %}btn-primary{% else %}btn-secondary{% endif %}">Choose Plan</button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="pricing-faq">
+    <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-grid">
+            {% for item in portfolio.faq[:3] %}
+            <div class="faq-item">
+                <h3>{{ item.question }}</h3>
+                <p>{{ item.answer }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

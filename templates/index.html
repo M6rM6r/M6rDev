@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">{{ portfolio.name }}</h1>
+            <p class="hero-subtitle">{{ portfolio.title }}</p>
+            <p class="hero-bio">{{ portfolio.bio }}</p>
+            <div class="hero-cta">
+                <a href="/about" class="btn btn-primary">Learn More</a>
+                <a href="#contact" class="btn btn-secondary">Get Started</a>
+            </div>
+            <div class="cyber-line"></div>
+        </div>
+    </div>
+</div>
+
+<section id="services" class="services">
+    <div class="container">
+        <h2 class="section-title">Services</h2>
+        <div class="services-grid">
+            {% for service in portfolio.services %}
+            <div class="service-card">
+                <div class="service-icon">{{ service.icon }}</div>
+                <h3>{{ service.title }}</h3>
+                <p>{{ service.description }}</p>
+                <ul class="service-features">
+                    {% for feature in service.features %}
+                    <li>✓ {{ feature }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="portfolio" class="portfolio">
+    <div class="container">
+        <h2 class="section-title">Portfolio</h2>
+        <div class="gallery">
+            {% for product in portfolio.products %}
+            <div class="gallery-item">
+                <div class="gallery-image">
+                    <img src="{{ product.image }}" alt="{{ product.title }}">
+                    <div class="gallery-overlay">
+                        <a href="/project/{{ product.id }}" class="view-btn">View Details</a>
+                    </div>
+                </div>
+                <div class="gallery-info">
+                    <h3>{{ product.title }}</h3>
+                    <p class="category">{{ product.category }}</p>
+                    <p class="description">{{ product.description }}</p>
+                    {% if product.get('price') %}
+                    <p class="price">💰 {{ product.price }}</p>
+                    {% endif %}
+                    {% if product.get('available_for') %}
+                    <p class="available-for">For: {{ product.available_for|join(', ') }}</p>
+                    {% endif %}
+                    <div class="tags">
+                        {% for tag in product.tags %}
+                        <span class="tag">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="stats-section">
+            <h2 class="section-title">Pricing Plans</h2>
+            <div class="pricing-grid">
+                {% for plan in portfolio.pricing_plans %}
+                <div class="pricing-card {% if plan.popular %}popular{% endif %}">
+                    {% if plan.popular %}
+                    <span class="popular-badge">Most Popular</span>
+                    {% endif %}
+                    <h3>{{ plan.name }}</h3>
+                    <div class="price-tag">
+                        <span class="price">{{ plan.price }}</span>
+                        <span class="period">/ {{ plan.duration }}</span>
+                    </div>
+                    <p>{{ plan.description }}</p>
+                    <ul class="features-list">
+                        {% for feature in plan.features %}
+                        <li>✓ {{ feature }}</li>
+                        {% endfor %}
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Get Started</a>
+                </div>
+                {% endfor %}
+            </div>
+        
+            <h2 class="section-title">Stats</h2>
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-value">{{ portfolio.stats.projects_completed }}+</div>
+                <div class="stat-text">Projects Completed</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">{{ portfolio.stats.clients_served }}+</div>
+                <div class="stat-text">Happy Clients</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">{{ portfolio.stats.years_experience }}+</div>
+                <div class="stat-text">Years Experience</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">{{ portfolio.stats.tech_stack_count }}+</div>
+                <div class="stat-text">Technologies</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="contact">
+    <div class="container">
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="contact-text">Ready to bring your project to life?</p>
+        
+        <form class="contact-form" id="contactForm">
+            <div class="form-group">
+                <input type="text" id="name" name="name" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+                <input type="email" id="email" name="email" placeholder="Your Email" required>
+            </div>
+            <div class="form-group">
+                <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="contact-btn">Send Message</button>
+            <p id="formMessage" class="form-message"></p>
+        </form>
+        
+        <p class="cyber-text">[ READY TO COLLABORATE ]</p>
+    </div>
+</section>
+{% endblock %}

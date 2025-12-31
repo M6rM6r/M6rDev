@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://m6r.site/sitemap.xml

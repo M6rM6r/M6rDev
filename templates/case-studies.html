@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Case Studies - M6r{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <div class="container">
+        <h1 class="page-title">Case Studies</h1>
+        <p class="page-subtitle">Real-world solutions and results</p>
+    </div>
+</div>
+
+<section class="case-studies-section">
+    <div class="container">
+        <div class="case-studies-grid">
+            {% for study in portfolio.case_studies %}
+            <div class="case-study-card">
+                <div class="study-number">#{{ study.id }}</div>
+                <h3>{{ study.title }}</h3>
+                
+                <div class="study-section">
+                    <h4>Challenge</h4>
+                    <p>{{ study.challenge }}</p>
+                </div>
+                
+                <div class="study-section">
+                    <h4>Solution</h4>
+                    <p>{{ study.solution }}</p>
+                </div>
+                
+                <div class="study-section">
+                    <h4>Result</h4>
+                    <p class="result-highlight">{{ study.result }}</p>
+                </div>
+                
+                <div class="study-meta">
+                    <div class="tech-stack">
+                        <strong>Technologies:</strong>
+                        <div class="tech-tags">
+                            {% for tech in study.technologies %}
+                            <span class="tech-tag">{{ tech }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="duration">
+                        <strong>Duration:</strong> {{ study.duration }}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="results-summary">
+    <div class="container">
+        <h2 class="section-title">Impact Metrics</h2>
+        <div class="metrics-grid">
+            <div class="metric-box">
+                <div class="metric-value">300%</div>
+                <div class="metric-label">Avg Performance Improvement</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-value">40h</div>
+                <div class="metric-label">Time Saved Per Week</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-value">100%</div>
+                <div class="metric-label">Client Satisfaction</div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

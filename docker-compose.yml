@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - DEBUG=False
+    volumes:
+      - ./contacts.json:/app/contacts.json
+      - ./newsletter.json:/app/newsletter.json
+    restart: unless-stopped

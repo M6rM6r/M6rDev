@@ -1,0 +1,10 @@
+{
+  "project_name": "M6r Portfolio",
+  "version": "2.0.0",
+  "python_version": "3.11",
+  "created": "2025-12-31T06:26:49.270410",
+  "standards_compliant": true,
+  "auto_format": true,
+  "auto_test": true,
+  "strict_mode": true
+}

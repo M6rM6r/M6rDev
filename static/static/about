@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M6r - Softwares Production</title>
+    <meta name="description" content="Professional software development services - Web, Mobile, AI Integration">
+    <meta name="keywords" content="Python, Flask, JavaScript, Web Development, Mobile Apps">
+    <meta property="og:title" content="M6r - Softwares Production">
+    <meta property="og:description" content="Professional software development services">
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="/">m6r.site</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    
+<div class="about-hero">
+    <div class="container">
+        <h1 class="page-title">About M6r</h1>
+        <p class="page-subtitle">Software Producer</p>
+    </div>
+</div>
+
+<section class="about-content">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2>Who I Am</h2>
+                <p>Building digital experiences with cutting-edge technology</p>
+                <p>Specializing in full-stack development with expertise in Python, JavaScript, and modern frameworks. Committed to delivering scalable, maintainable solutions.</p>
+                
+                <div class="contact-info">
+                    <p><strong>Location:</strong> Saudi Arabia</p>
+                    <p><strong>Email:</strong> www@m6r.site</p>
+                    <p><strong>Phone:</strong> +966 559 707 955</p>
+                </div>
+            </div>
+            
+            <div class="stats-card">
+                <div class="stat">
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">Projects Completed</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Clients Served</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Technologies</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="skills-section">
+    <div class="container">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">Python</span>
+                    <span class="skill-category">Backend</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 95%"></div>
+                </div>
+                <div class="skill-level">95%</div>
+            </div>
+            
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">Flask</span>
+                    <span class="skill-category">Backend</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 90%"></div>
+                </div>
+                <div class="skill-level">90%</div>
+            </div>
+            
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">JavaScript</span>
+                    <span class="skill-category">Frontend</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 88%"></div>
+                </div>
+                <div class="skill-level">88%</div>
+            </div>
+            
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">React</span>
+                    <span class="skill-category">Frontend</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 85%"></div>
+                </div>
+                <div class="skill-level">85%</div>
+            </div>
+            
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">HTML/CSS</span>
+                    <span class="skill-category">Frontend</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 92%"></div>
+                </div>
+                <div class="skill-level">92%</div>
+            </div>
+            
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">SQL</span>
+                    <span class="skill-category">Database</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 87%"></div>
+                </div>
+                <div class="skill-level">87%</div>
+            </div>
+            
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">AI/ML</span>
+                    <span class="skill-category">AI</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 80%"></div>
+                </div>
+                <div class="skill-level">80%</div>
+            </div>
+            
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">APIs</span>
+                    <span class="skill-category">Backend</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 89%"></div>
+                </div>
+                <div class="skill-level">89%</div>
+            </div>
+            
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">Docker</span>
+                    <span class="skill-category">DevOps</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 75%"></div>
+                </div>
+                <div class="skill-level">75%</div>
+            </div>
+            
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">Git</span>
+                    <span class="skill-category">Tools</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 93%"></div>
+                </div>
+                <div class="skill-level">93%</div>
+            </div>
+            
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">Flutter</span>
+                    <span class="skill-category">Mobile</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 82%"></div>
+                </div>
+                <div class="skill-level">82%</div>
+            </div>
+            
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">Figma Design</span>
+                    <span class="skill-category">Design</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 80%"></div>
+                </div>
+                <div class="skill-level">80%</div>
+            </div>
+            
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">Node.js</span>
+                    <span class="skill-category">Backend</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 86%"></div>
+                </div>
+                <div class="skill-level">86%</div>
+            </div>
+            
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">AWS</span>
+                    <span class="skill-category">Cloud</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 78%"></div>
+                </div>
+                <div class="skill-level">78%</div>
+            </div>
+            
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">MongoDB</span>
+                    <span class="skill-category">Database</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 82%"></div>
+                </div>
+                <div class="skill-level">82%</div>
+            </div>
+            
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">GraphQL</span>
+                    <span class="skill-category">Backend</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 76%"></div>
+                </div>
+                <div class="skill-level">76%</div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<section class="testimonials-section">
+    <div class="container">
+        <h2 class="section-title">Testimonials</h2>
+        <div class="testimonials-grid">
+            
+            <div class="testimonial-card">
+                <div class="star-rating">
+                    ⭐⭐⭐⭐⭐
+                </div>
+                <p class="testimonial-text">"Outstanding work!"</p>
+                <div class="testimonial-author">
+                    <p class="author-name">Ahmed Hassan</p>
+                    <p class="author-role">CEO, Tech Innovations</p>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="star-rating">
+                    ⭐⭐⭐⭐⭐
+                </div>
+                <p class="testimonial-text">"Professional and reliable."</p>
+                <div class="testimonial-author">
+                    <p class="author-name">Fatima Mohammed</p>
+                    <p class="author-role">Product Manager</p>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="star-rating">
+                    ⭐⭐⭐⭐⭐
+                </div>
+                <p class="testimonial-text">"Best developer!"</p>
+                <div class="testimonial-author">
+                    <p class="author-name">Hassan Ibrahim</p>
+                    <p class="author-role">Founder</p>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <h2>Ready to Work Together?</h2>
+        <p>Let's create something amazing</p>
+        <a href="#contact" class="cta-btn">Get In Touch</a>
+    </div>
+</section>
+
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Matar al Matar</h3>
+                    <p>Software Producer</p>
+                    <p class="footer-contact">📧 www@m6r.site</p>
+                    <p class="footer-contact">📱 +966 559 707 955</p>
+                    <p class="footer-contact">🌐 www.m6r.site</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="/">Home</a>
+                    <a href="/about">About</a>
+                    <a href="/#portfolio">Portfolio</a>
+                    <a href="/contact">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <a href="https://github.com" target="_blank">GitHub</a>
+                    <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+                    <a href="https://twitter.com" target="_blank">Twitter</a>
+                    <a href="https://wa.me/966559707955" target="_blank">WhatsApp</a>
+                </div>
+            </div>
+            <p class="footer-bottom">&copy; 2025 Matar al Matar - m6r.site. All rights reserved.</p>
+            <p class="cyber-text">[ SYSTEM ONLINE ]</p>
+        </div>
+    </footer>
+
+    <script src="static/js/script.js"></script>
+</body>
+</html>

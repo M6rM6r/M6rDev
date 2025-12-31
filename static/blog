@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - M6r</title>
+    <meta name="description" content="Professional software development services - Web, Mobile, AI Integration">
+    <meta name="keywords" content="Python, Flask, JavaScript, Web Development, Mobile Apps">
+    <meta property="og:title" content="M6r - Softwares Production">
+    <meta property="og:description" content="Professional software development services">
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="/">m6r.site</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    
+<div class="page-hero">
+    <div class="container">
+        <h1 class="page-title">Tech Blog</h1>
+        <p class="page-subtitle">Insights on software development and technology</p>
+    </div>
+</div>
+
+<section class="blog-section">
+    <div class="container">
+        <div class="blog-grid">
+            <article class="blog-post">
+                <div class="post-date">Dec 15, 2024</div>
+                <h2>Building Scalable Web Applications</h2>
+                <p class="post-excerpt">Learn best practices for designing web applications that can scale with your business needs.</p>
+                <div class="post-meta">
+                    <span class="category">Backend</span>
+                    <span class="read-time">8 min read</span>
+                </div>
+                <a href="#" class="read-more">Read More →</a>
+            </article>
+
+            <article class="blog-post">
+                <div class="post-date">Dec 12, 2024</div>
+                <h2>Frontend Performance Optimization</h2>
+                <p class="post-excerpt">Techniques to improve your web application's performance and user experience.</p>
+                <div class="post-meta">
+                    <span class="category">Frontend</span>
+                    <span class="read-time">6 min read</span>
+                </div>
+                <a href="#" class="read-more">Read More →</a>
+            </article>
+
+            <article class="blog-post">
+                <div class="post-date">Dec 10, 2024</div>
+                <h2>Understanding APIs and REST</h2>
+                <p class="post-excerpt">A comprehensive guide to designing and building RESTful APIs.</p>
+                <div class="post-meta">
+                    <span class="category">API Design</span>
+                    <span class="read-time">10 min read</span>
+                </div>
+                <a href="#" class="read-more">Read More →</a>
+            </article>
+        </div>
+    </div>
+</section>
+
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Matar al Matar</h3>
+                    <p>Software Producer</p>
+                    <p class="footer-contact">📧 www@m6r.site</p>
+                    <p class="footer-contact">📱 +966 559 707 955</p>
+                    <p class="footer-contact">🌐 www.m6r.site</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="/">Home</a>
+                    <a href="/about">About</a>
+                    <a href="/#portfolio">Portfolio</a>
+                    <a href="/contact">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <a href="https://github.com" target="_blank">GitHub</a>
+                    <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+                    <a href="https://twitter.com" target="_blank">Twitter</a>
+                    <a href="https://wa.me/966559707955" target="_blank">WhatsApp</a>
+                </div>
+            </div>
+            <p class="footer-bottom">&copy; 2025 Matar al Matar - m6r.site. All rights reserved.</p>
+            <p class="cyber-text">[ SYSTEM ONLINE ]</p>
+        </div>
+    </footer>
+
+    <script src="static/js/script.js"></script>
+</body>
+</html>

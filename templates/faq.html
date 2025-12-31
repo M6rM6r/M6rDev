@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}FAQ - M6r{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <div class="container">
+        <h1 class="page-title">Frequently Asked Questions</h1>
+        <p class="page-subtitle">Find answers to common questions</p>
+    </div>
+</div>
+
+<section class="faq-section">
+    <div class="container">
+        <div class="faq-accordion">
+            {% for item in portfolio.faq %}
+            <div class="faq-accordion-item">
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    <span>{{ item.question }}</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>{{ item.answer }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="contact-cta">
+    <div class="container">
+        <h2>Still have questions?</h2>
+        <p>Feel free to reach out to us directly</p>
+        <a href="#contact" class="cta-btn">Contact Us</a>
+    </div>
+</section>
+
+<script>
+function toggleFAQ(button) {
+    const item = button.parentElement;
+    item.classList.toggle('active');
+    const answer = item.querySelector('.faq-answer');
+    const icon = button.querySelector('.faq-icon');
+    
+    if (item.classList.contains('active')) {
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        icon.textContent = '−';
+    } else {
+        answer.style.maxHeight = '0';
+        icon.textContent = '+';
+    }
+}
+</script>
+{% endblock %}

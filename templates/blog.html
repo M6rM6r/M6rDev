@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Blog - M6r{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <div class="container">
+        <h1 class="page-title">Tech Blog</h1>
+        <p class="page-subtitle">Insights on software development and technology</p>
+    </div>
+</div>
+
+<section class="blog-section">
+    <div class="container">
+        <div class="blog-grid">
+            <article class="blog-post">
+                <div class="post-date">Dec 15, 2024</div>
+                <h2>Building Scalable Web Applications</h2>
+                <p class="post-excerpt">Learn best practices for designing web applications that can scale with your business needs.</p>
+                <div class="post-meta">
+                    <span class="category">Backend</span>
+                    <span class="read-time">8 min read</span>
+                </div>
+                <a href="#" class="read-more">Read More →</a>
+            </article>
+
+            <article class="blog-post">
+                <div class="post-date">Dec 12, 2024</div>
+                <h2>Frontend Performance Optimization</h2>
+                <p class="post-excerpt">Techniques to improve your web application's performance and user experience.</p>
+                <div class="post-meta">
+                    <span class="category">Frontend</span>
+                    <span class="read-time">6 min read</span>
+                </div>
+                <a href="#" class="read-more">Read More →</a>
+            </article>
+
+            <article class="blog-post">
+                <div class="post-date">Dec 10, 2024</div>
+                <h2>Understanding APIs and REST</h2>
+                <p class="post-excerpt">A comprehensive guide to designing and building RESTful APIs.</p>
+                <div class="post-meta">
+                    <span class="category">API Design</span>
+                    <span class="read-time">10 min read</span>
+                </div>
+                <a href="#" class="read-more">Read More →</a>
+            </article>
+        </div>
+    </div>
+</section>
+{% endblock %}

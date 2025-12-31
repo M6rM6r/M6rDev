@@ -1,0 +1,87 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Flask
+instance/
+.webassets-cache
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+app.log
+error.log
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+test_results/
+.tox/
+
+# Data files
+contacts.json
+newsletter.json
+portfolio.db
+*.db-journal
+
+# Backups
+*.bak
+*.backup
+*_backup_*
+
+# Compiled files
+*.pyc
+*.pyo
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Deployment
+.gcloudignore
+.dockerignore
+
+# Keep old files for reference
+app_old.py
