@@ -1,0 +1,17 @@
+json
+{
+  "name": "M6r Portfolio",
+  "short_name": "M6r",
+  "description": "Professional software development portfolio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#00ff41",
+  "icons": [
+    {
+      "src": "/static/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

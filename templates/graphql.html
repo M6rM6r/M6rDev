@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GraphQL Playground - M6r.site</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>GraphQL Playground</h1>
+        <div id="graphql-playground"></div>
+        <script crossorigin src="https://unpkg.com/react@17/umd/react.development.js"></script>
+        <script crossorigin src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+        <script src="https://unpkg.com/graphiql/graphiql.min.js"></script>
+        <script>
+            const { GraphiQL } = window.GraphiQL;
+            ReactDOM.render(
+                React.createElement(GraphiQL, {
+                    fetcher: GraphiQL.createFetcher({
+                        url: '/graphql',
+                    }),
+                }),
+                document.getElementById('graphql-playground'),
+            );
+        </script>
+    </div>
+</body>
+</html>

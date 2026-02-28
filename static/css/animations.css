@@ -188,3 +188,54 @@
 .cyber-line {
     animation: expandWidth 1s ease-out 0.6s forwards;
 }
+/* Scroll-triggered reveal animations */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.section-title {
+    animation: slideInDown 0.8s ease-out;
+}
+
+.gallery-item {
+    animation: fadeInScale 0.6s ease-out;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gallery-item:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(102, 0, 255, 0.4);
+}
+
+.stat-box {
+    animation: slideInUp 0.8s ease-out;
+    transition: all 0.3s ease;
+}
+
+.stat-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px rgba(102, 0, 255, 0.5);
+    border-color: #00ff41;
+}
+
+/* Pricing card animations */
+.pricing-card {
+    animation: slideInUp 0.8s ease-out;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pricing-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(102, 0, 255, 0.3);
+}
+
+.pricing-card.popular {
+    animation: pulse 2s infinite;
+}

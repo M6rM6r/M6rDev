@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 
-{% block title %}Contact - M6r{% endblock %}
+{% block title %}Contact M6r.site IT solutions - Get Your Project Started{% endblock %}
 
 {% block content %}
 <div class="page-hero">
     <div class="container">
-        <h1 class="page-title">Get In Touch</h1>
-        <p class="page-subtitle">Let's discuss your next project</p>
+        <h1 class="page-title">Let's Build Something Amazing</h1>
+        <p class="page-subtitle">Ready to transform your ideas into reality? Let's talk!</p>
     </div>
 </div>
 
@@ -14,13 +14,18 @@
     <div class="container">
         <div class="contact-grid">
             <div class="contact-info">
-                <h2>Contact Information</h2>
-                
+                <h2>How To Reach Us</h2>
+                <p style="color: #ccc; margin-bottom: 2rem;">
+                    Whether you have a quick question or you're ready to start a new project,
+                    we'd love to hear from you. Get in touch using any method that works best for you.
+                </p>
+
                 <div class="contact-item">
                     <div class="contact-icon">📧</div>
                     <div>
                         <h3>Email</h3>
-                        <p>{{ portfolio.email }}</p>
+                        <p><a href="mailto:{{ portfolio.email }}" style="color: var(--primary-green); text-decoration: none;">{{ portfolio.email }}</a></p>
+                        <small style="color: #999;">Best for detailed project inquiries</small>
                     </div>
                 </div>
 
@@ -28,6 +33,8 @@
                     <div class="contact-icon">📱</div>
                     <div>
                         <h3>Phone</h3>
+                        <p><a href="tel:{{ portfolio.phone }}" style="color: var(--primary-green); text-decoration: none;">{{ portfolio.phone }}</a></p>
+                        <small style="color: #999;">Quick calls and consultations</small>
                         <p>{{ portfolio.phone }}</p>
                     </div>
                 </div>

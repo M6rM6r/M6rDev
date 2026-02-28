@@ -4,30 +4,106 @@
 <div class="hero">
     <div class="container">
         <div class="hero-content">
-            <h1 class="hero-title">{{ portfolio.name }}</h1>
-            <p class="hero-subtitle">{{ portfolio.title }}</p>
-            <p class="hero-bio">{{ portfolio.bio }}</p>
+            <h1 class="hero-title">M6r.site IT solutions</h1>
+            <p class="hero-subtitle">Software Producer</p>
+            <p class="hero-bio">Building digital experiences with cutting-edge technology</p>
             <div class="cyber-line"></div>
         </div>
     </div>
 </div>
 
-<section id="services" class="services">
+<section id="apps-systems" class="services services-green">
     <div class="container">
-        <h2 class="section-title">Services</h2>
+        <h2 class="section-title">💻 Apps & Systems Development</h2>
         <div class="services-grid">
-            {% for service in portfolio.services %}
             <div class="service-card">
-                <div class="service-icon">{{ service.icon }}</div>
-                <h3>{{ service.title }}</h3>
-                <p>{{ service.description }}</p>
-                <ul class="service-features">
-                    {% for feature in service.features %}
-                    <li>✓ {{ feature }}</li>
-                    {% endfor %}
-                </ul>
+                <div class="service-icon">⚙️</div>
+                <h3>Custom Web Apps</h3>
+                <p class="service-summary">Fast, secure apps tailored to your workflow.</p>
+                <span class="service-badge"><span class="badge-icon">⚡</span> Build</span>
+                <div class="service-divider"></div>
+                <p class="service-desc">High-performance web platforms built to scale.</p>
             </div>
-            {% endfor %}
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h3>Mobile & Desktop</h3>
+                <p class="service-summary">One codebase, smooth experience everywhere.</p>
+                <span class="service-badge"><span class="badge-icon">🚀</span> Launch</span>
+                <div class="service-divider"></div>
+                <p class="service-desc">Cross-platform apps with smooth user experiences.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🧠</div>
+                <h3>Automation & AI</h3>
+                <p class="service-summary">Smart systems that reduce manual work.</p>
+                <span class="service-badge"><span class="badge-icon">📈</span> Scale</span>
+                <div class="service-divider"></div>
+                <p class="service-desc">Smart workflows and AI features that save time.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="ethical-hacking" class="services services-red">
+    <div class="container">
+        <h2 class="section-title">🛡️ Ethical Hacking & Penetration Testing</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🔍</div>
+                <h3>Vulnerability Assessment</h3>
+                <p class="service-summary">Discover risks before they become incidents.</p>
+                <span class="service-badge"><span class="badge-icon">🧭</span> Audit</span>
+                <div class="service-divider"></div>
+                <p class="service-desc">Find risks before attackers do, with clear reports.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🧪</div>
+                <h3>Penetration Testing</h3>
+                <p class="service-summary">Real-world attack simulations with proof.</p>
+                <span class="service-badge"><span class="badge-icon">🧪</span> Test</span>
+                <div class="service-divider"></div>
+                <p class="service-desc">Real-world attack simulations with fixes you can trust.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔐</div>
+                <h3>Security Hardening</h3>
+                <p class="service-summary">Lock down systems with best practices.</p>
+                <span class="service-badge"><span class="badge-icon">🛡️</span> Defend</span>
+                <div class="service-divider"></div>
+                <p class="service-desc">Lock down systems with best-practice defense.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="hosting-cloud" class="services services-yellow">
+    <div class="container">
+        <h2 class="section-title">☁️ Hosting & Cloud Solutions</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🌐</div>
+                <h3>Managed Hosting</h3>
+                <p class="service-summary">Always-on hosting with proactive monitoring.</p>
+                <span class="service-badge"><span class="badge-icon">☁️</span> Host</span>
+                <div class="service-divider"></div>
+                <p class="service-desc">Reliable, secure hosting with 24/7 monitoring.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🚀</div>
+                <h3>Cloud Deployment</h3>
+                <p class="service-summary">Scale instantly when your traffic grows.</p>
+                <span class="service-badge"><span class="badge-icon">📡</span> Scale</span>
+                <div class="service-divider"></div>
+                <p class="service-desc">Scalable infrastructure for rapid growth.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🛰️</div>
+                <h3>DevOps & CI/CD</h3>
+                <p class="service-summary">Automated pipelines for stable releases.</p>
+                <span class="service-badge"><span class="badge-icon">⚙️</span> Automate</span>
+                <div class="service-divider"></div>
+                <p class="service-desc">Automated releases and stable environments.</p>
+            </div>
         </div>
     </div>
 </section>

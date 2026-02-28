@@ -6,13 +6,6 @@
       "**/.*",
       "**/node_modules/**"
     ],
-    "redirects": [
-      {
-        "source": "/**",
-        "destination": "https://m6r.site/:splat",
-        "type": 301
-      }
-    ],
     "headers": [
       {
         "source": "**",

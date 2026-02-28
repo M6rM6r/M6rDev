@@ -67,12 +67,12 @@ m6r-portfolio/
 cd your-project-folder
 ```
 
-2. **Install Dependencies**
+1. **Install Dependencies**
 ```bash
 pip install -r requirements.txt
 ```
 
-3. **Configure**
+1. **Configure**
 Edit `app.py` portfolio data:
 ```python
 PORTFOLIO = {
@@ -84,18 +84,18 @@ PORTFOLIO = {
 }
 ```
 
-4. **Run Server**
+1. **Run Server**
 ```bash
 python app.py
 ```
 
-5. **Access**
+1. **Access**
 Navigate to `http://localhost:5000`
 
 ## API Endpoints
 
 | Endpoint | Method | Purpose |
-|----------|--------|---------|
+|:---|:---|:---|
 | `/` | GET | Home page |
 | `/about` | GET | About page |
 | `/project/<id>` | GET | Project detail |
@@ -224,7 +224,7 @@ gunicorn app:app
 web: gunicorn app:app
 ```
 
-2. Deploy:
+1. Deploy:
 ```bash
 git push heroku main
 ```

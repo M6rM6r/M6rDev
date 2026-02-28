@@ -1,0 +1,31 @@
+User-agent: *
+Allow: /
+Allow: /static/
+Allow: /api/
+
+# Disallow admin and private areas
+Disallow: /admin
+Disallow: /private
+
+# Crawl delay to be respectful
+Crawl-delay: 2
+
+# Specific rules for Google
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+# Specific rules for Bing
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+# Block bad bots
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+# Sitemap location
+Sitemap: https://m6r.site/sitemap.xml

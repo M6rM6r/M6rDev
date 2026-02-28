@@ -1,3 +1,4 @@
+yaml
 version: '3.8'
 
 services:
@@ -6,9 +7,31 @@ services:
     ports:
       - "5000:5000"
     environment:
-      - FLASK_ENV=production
-      - DEBUG=False
+      - FLASK_ENV=development
+      - DATABASE_URL=postgresql://m6r_user:password@db:5432/m6r_db
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - db
+      - redis
     volumes:
-      - ./contacts.json:/app/contacts.json
-      - ./newsletter.json:/app/newsletter.json
-    restart: unless-stopped
+      - .:/app
+    command: flask run --host=0.0.0
+
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=m6r_db
+      - POSTGRES_USER=m6r_user
+      - POSTGRES_PASSWORD=password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_data:

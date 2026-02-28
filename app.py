@@ -1,657 +1,315 @@
-"""
-M6r Portfolio - Flask Backend Application
-A professional portfolio website with RESTful APIs
-"""
-from flask import Flask, render_template, request, jsonify
-from datetime import datetime
-import json
+# ... existing code ...
+from flask import Flask, render_template, request, jsonify, redirect, url_for, flash, g, session, abort
+from flask_sqlalchemy import SQLAlchemy
+from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
+from flask_admin import Admin, AdminIndexView, expose
+from flask_admin.contrib.sqla import ModelView
+from flask_wtf import FlaskForm
+from wtforms import StringField, PasswordField, BooleanField, SubmitField, TextAreaField, SelectField
+from wtforms.validators import DataRequired, Email, Length
+from flask_mail import Mail, Message
+from flask_caching import Cache
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
+from flask_cors import CORS
+from flask_restx import Api, Resource, fields
+from graphene import ObjectType, String, Schema
+from graphene_sqlalchemy import SQLAlchemyObjectType
+import stripe
+import sentry_sdk
+from sentry_sdk.integrations.flask import FlaskIntegration
 import os
-import logging
+from datetime import datetime
+from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
+from models import db, Contact, Newsletter, Project, Skill, Testimonial, Analytics
+from config import config
 
-# Initialize Flask app
-app = Flask(__name__)
-app.config['JSON_SORT_KEYS'] = False
-
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.FileHandler('app.log'),
-        logging.StreamHandler()
-    ]
+# Initialize Sentry
+sentry_sdk.init(
+    dsn=os.getenv('SENTRY_DSN'),
+    integrations=[FlaskIntegration()],
+    traces_sample_rate=1.0
 )
-logger = logging.getLogger(__name__)
 
-# Portfolio data
-PORTFOLIO = {
-    'name': 'Matar al Matar',
-    'title': 'Software Producer',
-    'bio': 'Building digital experiences with cutting-edge technology',
-    'email': 'www@m6r.site',
-    'phone': '+966 559 707 955',
-    'website': 'www.m6r.site',
-    'location': 'Saudi Arabia',
-    'social': {
-        'github': 'https://github.com',
-        'linkedin': 'https://linkedin.com',
-        'twitter': 'https://twitter.com',
-        'whatsapp': 'https://wa.me/966559707955'
-    },
-    'stats': {
-        'projects_completed': 15,
-        'clients_served': 8,
-        'years_experience': 3,
-        'tech_stack_count': 12,
-        'uptime': '99.9%',
-        'satisfaction_rate': '98%'
-    },
-    'skills': [
-        {'name': 'Python', 'level': 95, 'category': 'Backend'},
-        {'name': 'Flask', 'level': 90, 'category': 'Backend'},
-        {'name': 'JavaScript', 'level': 88, 'category': 'Frontend'},
-        {'name': 'React', 'level': 85, 'category': 'Frontend'},
-        {'name': 'HTML/CSS', 'level': 92, 'category': 'Frontend'},
-        {'name': 'SQL', 'level': 87, 'category': 'Database'},
-        {'name': 'AI/ML', 'level': 80, 'category': 'AI'},
-        {'name': 'APIs', 'level': 89, 'category': 'Backend'},
-        {'name': 'Docker', 'level': 75, 'category': 'DevOps'},
-        {'name': 'Git', 'level': 93, 'category': 'Tools'},
-        {'name': 'Flutter', 'level': 82, 'category': 'Mobile'},
-        {'name': 'Figma Design', 'level': 80, 'category': 'Design'},
-        {'name': 'Node.js', 'level': 86, 'category': 'Backend'},
-        {'name': 'AWS', 'level': 78, 'category': 'Cloud'},
-        {'name': 'MongoDB', 'level': 82, 'category': 'Database'},
-        {'name': 'GraphQL', 'level': 76, 'category': 'Backend'}
-    ],
-    'testimonials': [
-        {
-            'id': 1,
-            'name': 'Ahmed Hassan',
-            'role': 'CEO, Tech Innovations',
-            'text': 'Outstanding work!',
-            'rating': 5,
-            'image': '👨‍💼'
-        },
-        {
-            'id': 2,
-            'name': 'Fatima Mohammed',
-            'role': 'Product Manager',
-            'text': 'Professional and reliable.',
-            'rating': 5,
-            'image': '👩‍💼'
-        },
-        {
-            'id': 3,
-            'name': 'Hassan Ibrahim',
-            'role': 'Founder',
-            'text': 'Best developer!',
-            'rating': 5,
-            'image': '👨‍💻'
-        }
-    ],
-    'case_studies': [
-        {
-            'id': 1,
-            'title': 'E-Commerce Redesign',
-            'challenge': 'Legacy system',
-            'solution': 'Built React/Flask',
-            'result': '300% performance',
-            'technologies': ['React', 'Flask', 'PostgreSQL'],
-            'duration': '3 months'
-        },
-        {
-            'id': 2,
-            'title': 'AI Dashboard',
-            'challenge': 'Real-time data',
-            'solution': 'ML models',
-            'result': '40 hours saved/week',
-            'technologies': ['Python', 'TensorFlow'],
-            'duration': '2 months'
-        }
-    ],
-    'faq': [
-        {
-            'id': 1,
-            'question': 'What is your typical project timeline?',
-            'answer': 'Simple: 1-2 weeks. Medium: 1-3 months. '
-                     'Complex: 3-6 months.'
-        },
-        {
-            'id': 2,
-            'question': 'Do you provide post-launch support?',
-            'answer': 'Yes, 30 days free. Extended packages available.'
-        },
-        {
-            'id': 3,
-            'question': 'What technologies do you specialize in?',
-            'answer': 'Python, JavaScript, React, Flutter, AI/ML, Docker.'
-        },
-        {
-            'id': 4,
-            'question': 'Can you handle large-scale projects?',
-            'answer': 'Yes, enterprise-level applications.'
-        },
-        {
-            'id': 5,
-            'question': 'What\'s your process?',
-            'answer': 'Discovery → Planning → Development → Testing → '
-                     'Deployment → Support'
-        },
-        {
-            'id': 6,
-            'question': 'Do you offer maintenance?',
-            'answer': 'Yes, flexible maintenance packages available.'
-        }
-    ],
-    'pricing_plans': [
-        {
-            'id': 1,
-            'name': 'Starter',
-            'price': 1500,
-            'currency': 'SAR',
-            'duration': 'per project',
-            'features': ['Basic website', '5 pages', 'Responsive'],
-            'best_for': 'Small businesses'
-        },
-        {
-            'id': 2,
-            'name': 'Professional',
-            'price': 5000,
-            'currency': 'SAR',
-            'duration': 'per project',
-            'features': ['Custom website', 'APIs', 'Analytics'],
-            'best_for': 'Growing companies',
-            'popular': True
-        },
-        {
-            'id': 3,
-            'name': 'Enterprise',
-            'price': 'Custom',
-            'currency': 'SAR',
-            'duration': 'negotiable',
-            'features': ['24/7 Support', 'Dedicated team', 'Custom'],
-            'best_for': 'Corporations'
-        }
-    ],
-    'products': [
-        {
-            'id': 1,
-            'title': 'wassistant.site',
-            'description': 'WhatsApp AI Assistant Platform - Intelligent automation for seamless communication',
-            'category': 'Web App',
-            'image': 'https://wassistant.site/static/cover.png',
-            'link': 'https://wassistant.site/',
-            'tags': ['Python', 'Flask', 'AI', 'WhatsApp']
-        },
-        {
-            'id': 2,
-            'title': 'E-Commerce Solution',
-            'description': 'Full-stack platform',
-            'category': 'Web App',
-            'image': 'https://via.placeholder.com/400x300',
-            'link': '#',
-            'tags': ['React', 'Node.js']
-        },
-        {
-            'id': 3,
-            'title': 'AI Analytics Dashboard',
-            'description': 'Real-time analytics',
-            'category': 'Dashboard',
-            'image': 'https://via.placeholder.com/400x300',
-            'link': '#',
-            'tags': ['Python', 'TensorFlow']
-        },
-        {
-            'id': 4,
-            'title': 'Mobile Fitness Tracker',
-            'description': 'Fitness tracking app',
-            'category': 'Mobile App',
-            'image': 'https://via.placeholder.com/400x300',
-            'link': '#',
-            'tags': ['Flutter']
-        },
-        {
-            'id': 5,
-            'title': 'Portfolio Development',
-            'description': 'Portfolio service',
-            'category': 'Service',
-            'image': 'https://via.placeholder.com/400x300',
-            'link': '#',
-            'tags': ['Web Design'],
-            'price': '707 SAR'
-        }
-    ],
-    'services': [
-        {
-            'icon': '⚡',
-            'title': 'Web Development',
-            'description': 'Modern web applications',
-            'features': ['React', 'Flask']
-        },
-        {
-            'icon': '🤖',
-            'title': 'AI Integration',
-            'description': 'ML solutions',
-            'features': ['ML Models', 'NLP']
-        },
-        {
-            'icon': '📱',
-            'title': 'Mobile Apps',
-            'description': 'Cross-platform apps',
-            'features': ['iOS', 'Android']
-        },
-        {
-            'icon': '🔧',
-            'title': 'Custom Tools',
-            'description': 'Tailored solutions',
-            'features': ['APIs', 'Automation']
-        },
-        {
-            'icon': '🎨',
-            'title': 'UI/UX Design',
-            'description': 'Modern interface design',
-            'features': ['Figma', 'Prototyping']
-        },
-        {
-            'icon': '☁️',
-            'title': 'Cloud & DevOps',
-            'description': 'Deployment management',
-            'features': ['Docker', 'CI/CD']
-        }
-    ]
-}
+app = Flask(__name__)
+app.config.from_object(config['development'])  # Change to 'production' for prod
 
+# Initialize extensions
+db.init_app(app)
+cache = Cache(app)
+limiter = Limiter(app, key_func=get_remote_address)
+CORS(app)
+mail = Mail(app)
 
-# Error handling decorator
-def handle_errors(f):
-    """Decorator for handling errors in routes"""
-    @wraps(f)
-    def decorated_function(*args, **kwargs):
-        try:
-            return f(*args, **kwargs)
-        except Exception as e:
-            logger.error(f"Error in {f.__name__}: {str(e)}")
-            return jsonify({'error': 'Internal server error'}), 500
-    return decorated_function
+# Stripe setup
+stripe.api_key = os.getenv('STRIPE_SECRET_KEY')
 
+# Flask-Login setup
+login_manager = LoginManager()
+login_manager.init_app(app)
+login_manager.login_view = 'login'
 
-# Input validation helper
-def validate_contact_input(data):
-    """Validate contact form input"""
-    required_fields = ['name', 'email', 'message']
-    
-    for field in required_fields:
-        if not data.get(field):
-            return False, f"Missing required field: {field}"
-    
-    # Basic email validation
-    email = data.get('email', '')
-    if '@' not in email or '.' not in email:
-        return False, "Invalid email format"
-    
-    # Length validation
-    if len(data.get('name', '')) < 2:
-        return False, "Name must be at least 2 characters"
-    
-    if len(data.get('message', '')) < 10:
-        return False, "Message must be at least 10 characters"
-    
-    return True, "Valid"
+# Flask-Admin setup
+admin = Admin(app, name='M6r Admin', template_mode='bootstrap4')
 
+# API setup
+api = Api(app, version='1.0', title='M6r API', description='Portfolio API')
 
-# File persistence helpers
-def append_to_json_file(filename, data):
-    """Append data to JSON file"""
-    try:
-        with open(filename, 'a', encoding='utf-8') as f:
-            f.write(json.dumps(data, ensure_ascii=False) + '\n')
-        return True
-    except Exception as e:
-        logger.error(f"Error writing to {filename}: {str(e)}")
-        return False
+# User model for admin
+class User(UserMixin, db.Model):
+    __tablename__ = 'users'
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(150), unique=True, nullable=False)
+    email = db.Column(db.String(150), unique=True, nullable=False)
+    password_hash = db.Column(db.String(256), nullable=False)
+    is_admin = db.Column(db.Boolean, default=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
+    def set_password(self, password):
+        from werkzeug.security import generate_password_hash
+        self.password_hash = generate_password_hash(password)
 
-def read_json_file(filename):
-    """Read JSON file line by line"""
-    data = []
-    if os.path.exists(filename):
-        try:
-            with open(filename, 'r', encoding='utf-8') as f:
-                for line in f:
-                    if line.strip():
-                        data.append(json.loads(line))
-        except Exception as e:
-            logger.error(f"Error reading {filename}: {str(e)}")
-    return data
+    def check_password(self, password):
+        from werkzeug.security import check_password_hash
+        return check_password_hash(self.password_hash, password)
 
+@login_manager.user_loader
+def load_user(user_id):
+    return User.query.get(int(user_id))
+
+# Admin views
+class SecureModelView(ModelView):
+    def is_accessible(self):
+        return current_user.is_authenticated and current_user.is_admin
+
+    def inaccessible_callback(self, name, **kwargs):
+        return redirect(url_for('login'))
+
+admin.add_view(SecureModelView(User, db.session))
+admin.add_view(SecureModelView(Contact, db.session))
+admin.add_view(SecureModelView(Newsletter, db.session))
+admin.add_view(SecureModelView(Project, db.session))
+admin.add_view(SecureModelView(Skill, db.session))
+admin.add_view(SecureModelView(Testimonial, db.session))
+
+# Forms
+class LoginForm(FlaskForm):
+    username = StringField('Username', validators=[DataRequired()])
+    password = PasswordField('Password', validators=[DataRequired()])
+    remember = BooleanField('Remember Me')
+    submit = SubmitField('Login')
+
+class ContactForm(FlaskForm):
+    name = StringField('Name', validators=[DataRequired(), Length(min=2, max=100)])
+    email = StringField('Email', validators=[DataRequired(), Email()])
+    message = TextAreaField('Message', validators=[DataRequired(), Length(min=10, max=5000)])
+    submit = SubmitField('Send Message')
+
+# API models
+contact_model = api.model('Contact', {
+    'name': fields.String(required=True),
+    'email': fields.String(required=True),
+    'message': fields.String(required=True)
+})
 
 # Routes
 @app.route('/')
-@handle_errors
+@cache.cached(timeout=300)
 def index():
-    """Homepage route"""
-    return render_template('index.html', portfolio=PORTFOLIO)
-
-
-@app.route('/about')
-@handle_errors
-def about():
-    """About page route"""
-    return render_template('about.html', portfolio=PORTFOLIO)
-
-
-@app.route('/services')
-@handle_errors
-def services():
-    """Services page route"""
-    return render_template('services.html', portfolio=PORTFOLIO)
-
-
-@app.route('/pricing')
-@handle_errors
-def pricing():
-    """Pricing page route"""
-    return render_template('pricing.html', portfolio=PORTFOLIO)
-
-
-@app.route('/case-studies')
-@handle_errors
-def case_studies():
-    """Case studies page route"""
-    return render_template('case-studies.html', portfolio=PORTFOLIO)
-
-
-@app.route('/faq')
-@handle_errors
-def faq():
-    """FAQ page route"""
-    return render_template('faq.html', portfolio=PORTFOLIO)
-
-
-@app.route('/blog')
-@handle_errors
-def blog():
-    """Blog page route"""
-    return render_template('blog.html', portfolio=PORTFOLIO)
-
-
-@app.route('/contact')
-@handle_errors
-def contact_page():
-    """Contact page route"""
-    return render_template('contact.html', portfolio=PORTFOLIO)
-
-
-@app.route('/project/<int:project_id>')
-@handle_errors
-def project_detail(project_id):
-    """Project detail page route"""
-    project = next(
-        (p for p in PORTFOLIO['products'] if p['id'] == project_id),
-        None
-    )
-    if project:
-        return render_template(
-            'project.html',
-            project=project,
-            portfolio=PORTFOLIO
-        )
-    return jsonify({'error': 'Project not found'}), 404
-
-
-# API Endpoints
-@app.route('/api/contact', methods=['POST'])
-@handle_errors
-def contact_api():
-    """Handle contact form submissions"""
-    data = request.json
-    
-    # Validate input
-    is_valid, message = validate_contact_input(data)
-    if not is_valid:
-        return jsonify({'success': False, 'message': message}), 400
-    
-    # Prepare log entry
-    log_entry = {
-        'timestamp': datetime.now().isoformat(),
-        'name': data.get('name'),
-        'email': data.get('email'),
-        'message': data.get('message')
-    }
-    
-    # Save to file
-    if append_to_json_file('contacts.json', log_entry):
-        logger.info(f"New contact from {data.get('email')}")
-        return jsonify({
-            'success': True,
-            'message': 'Thank you for contacting us!'
-        })
-    else:
-        return jsonify({
-            'success': False,
-            'message': 'Error saving contact'
-        }), 500
-
-
-@app.route('/api/projects')
-@handle_errors
-def get_projects():
-    """Get all projects"""
-    return jsonify(PORTFOLIO['products'])
-
-
-@app.route('/api/skills')
-@handle_errors
-def get_skills():
-    """Get all skills"""
-    return jsonify(PORTFOLIO['skills'])
-
-
-@app.route('/api/stats')
-@handle_errors
-def get_stats():
-    """Get portfolio statistics"""
-    return jsonify(PORTFOLIO['stats'])
-
-
-@app.route('/api/testimonials')
-@handle_errors
-def get_testimonials():
-    """Get testimonials"""
-    return jsonify(PORTFOLIO['testimonials'])
-
-
-@app.route('/api/case-studies')
-@handle_errors
-def get_case_studies():
-    """Get case studies"""
-    return jsonify(PORTFOLIO['case_studies'])
-
-
-@app.route('/api/faq')
-@handle_errors
-def get_faq():
-    """Get FAQ items"""
-    return jsonify(PORTFOLIO['faq'])
-
-
-@app.route('/api/pricing')
-@handle_errors
-def get_pricing():
-    """Get pricing plans"""
-    return jsonify(PORTFOLIO['pricing_plans'])
-
-
-@app.route('/api/services')
-@handle_errors
-def get_services():
-    """Get all services"""
-    return jsonify(PORTFOLIO['services'])
-
-
-@app.route('/api/newsletter', methods=['POST'])
-@handle_errors
-def newsletter():
-    """Handle newsletter subscriptions"""
-    data = request.json
-    email = data.get('email')
-    
-    if not email:
-        return jsonify({
-            'success': False,
-            'message': 'Email required'
-        }), 400
-    
-    # Basic email validation
-    if '@' not in email or '.' not in email:
-        return jsonify({
-            'success': False,
-            'message': 'Invalid email format'
-        }), 400
-    
-    newsletter_entry = {
-        'timestamp': datetime.now().isoformat(),
-        'email': email
-    }
-    
-    if append_to_json_file('newsletter.json', newsletter_entry):
-        logger.info(f"New newsletter subscription: {email}")
-        return jsonify({
-            'success': True,
-            'message': 'Successfully subscribed!'
-        })
-    else:
-        return jsonify({
-            'success': False,
-            'message': 'Error processing subscription'
-        }), 500
-
-
-@app.route('/admin')
-@handle_errors
-def admin_dashboard():
-    """Admin dashboard with statistics"""
-    contacts = read_json_file('contacts.json')
-    newsletter = read_json_file('newsletter.json')
-    
-    avg_rating = 0
-    if PORTFOLIO['testimonials']:
-        total_rating = sum(
-            t.get('rating', 5) for t in PORTFOLIO['testimonials']
-        )
-        avg_rating = total_rating / len(PORTFOLIO['testimonials'])
-    
+    projects = Project.query.filter_by(featured=True).limit(6).all()
+    testimonials = Testimonial.query.filter_by(featured=True).limit(3).all()
+    skills = Skill.query.order_by(Skill.order).all()
     stats = {
-        'total_contacts': len(contacts),
-        'total_newsletter': len(newsletter),
-        'total_projects': len(PORTFOLIO['products']),
-        'total_services': len(PORTFOLIO['services']),
-        'avg_rating': avg_rating
+        'projects': Project.query.count(),
+        'clients': Testimonial.query.count(),
+        'experience': 5,  # years
+        'technologies': Skill.query.count()
     }
     
-    return jsonify({
-        'status': 'success',
-        'stats': stats,
-        'recent_contacts': contacts[-5:],
-        'recent_newsletter': newsletter[-5:]
-    })
-
-
-@app.route('/api/admin/export')
-@handle_errors
-def export_data():
-    """Export all data for backup"""
-    contacts = read_json_file('contacts.json')
-    newsletter = read_json_file('newsletter.json')
+    # Track analytics
+    analytics = Analytics(page='/', ip_address=request.remote_addr, user_agent=request.user_agent.string)
+    db.session.add(analytics)
+    db.session.commit()
     
-    return jsonify({
-        'timestamp': datetime.now().isoformat(),
-        'contacts': contacts,
-        'newsletter_subscribers': newsletter
-    })
+    return render_template('index.html', projects=projects, testimonials=testimonials, skills=skills, stats=stats)
 
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if current_user.is_authenticated:
+        return redirect(url_for('admin.index'))
+    form = LoginForm()
+    if form.validate_on_submit():
+        user = User.query.filter_by(username=form.username.data).first()
+        if user and user.check_password(form.password.data):
+            login_user(user, remember=form.remember.data)
+            return redirect(url_for('admin.index'))
+        flash('Invalid username or password')
+    return render_template('login.html', form=form)
 
-@app.route('/api/skills/category/<category>')
-@handle_errors
-def get_skills_by_category(category):
-    """Get skills filtered by category"""
-    filtered = [
-        s for s in PORTFOLIO['skills'] if s['category'] == category
-    ]
-    categories = list(set(s['category'] for s in PORTFOLIO['skills']))
+@app.route('/logout')
+@login_required
+def logout():
+    logout_user()
+    return redirect(url_for('index'))
+
+@app.route('/contact', methods=['GET', 'POST'])
+@limiter.limit("5 per minute")
+def contact():
+    form = ContactForm()
+    if form.validate_on_submit():
+        contact = Contact(
+            name=form.name.data,
+            email=form.email.data,
+            message=form.message.data,
+            ip_address=request.remote_addr,
+            user_agent=request.user_agent.string
+        )
+        db.session.add(contact)
+        db.session.commit()
+        
+        # Send email notification
+        msg = Message('New Contact Form Submission', recipients=[app.config['ADMIN_EMAIL']])
+        msg.body = f"Name: {form.name.data}\nEmail: {form.email.data}\nMessage: {form.message.data}"
+        mail.send(msg)
+        
+        flash('Message sent successfully!')
+        return redirect(url_for('contact'))
+    return render_template('contact.html', form=form)
+
+# API routes
+@api.route('/contacts')
+class ContactList(Resource):
+    @api.expect(contact_model)
+    def post(self):
+        data = request.get_json()
+        contact = Contact(
+            name=data['name'],
+            email=data['email'],
+            message=data['message'],
+            ip_address=request.remote_addr,
+            user_agent=request.user_agent.string
+        )
+        db.session.add(contact)
+        db.session.commit()
+        return {'message': 'Contact submitted successfully'}, 201
+
+@api.route('/projects')
+class ProjectList(Resource):
+    def get(self):
+        projects = Project.query.all()
+        return [p.to_dict() for p in projects]
+
+@api.route('/skills')
+class SkillList(Resource):
+    def get(self):
+        skills = Skill.query.all()
+        return [s.to_dict() for s in skills]
+
+@api.route('/testimonials')
+class TestimonialList(Resource):
+    def get(self):
+        testimonials = Testimonial.query.all()
+        return [t.to_dict() for t in testimonials]
+
+@api.route('/stats')
+class Stats(Resource):
+    def get(self):
+        return {
+            'projects': Project.query.count(),
+            'clients': Testimonial.query.count(),
+            'experience': 5,
+            'technologies': Skill.query.count()
+        }
+
+# Payment routes
+@app.route('/create-checkout-session', methods=['POST'])
+def create_checkout_session():
+    data = request.get_json()
+    price_id = data.get('price_id')
     
-    return jsonify({
-        'category': category,
-        'skills': filtered,
-        'available_categories': categories
-    })
+    try:
+        checkout_session = stripe.checkout.Session.create(
+            line_items=[{
+                'price': price_id,
+                'quantity': 1,
+            }],
+            mode='payment',
+            success_url=url_for('payment_success', _external=True),
+            cancel_url=url_for('payment_cancel', _external=True),
+        )
+        return jsonify({'url': checkout_session.url})
+    except Exception as e:
+        return jsonify(error=str(e)), 403
 
+@app.route('/payment-success')
+def payment_success():
+    return render_template('payment_success.html')
 
-@app.route('/api/categories')
-@handle_errors
-def get_categories():
-    """Get all skill categories with counts"""
-    categories = list(set(s['category'] for s in PORTFOLIO['skills']))
-    skills_per_category = {
-        cat: len([
-            s for s in PORTFOLIO['skills'] if s['category'] == cat
-        ])
-        for cat in categories
-    }
+@app.route('/payment-cancel')
+def payment_cancel():
+    return render_template('payment_cancel.html')
+
+# GraphQL
+class Query(ObjectType):
+    hello = String()
     
-    return jsonify({
-        'categories': categories,
-        'skills_per_category': skills_per_category
-    })
+    def resolve_hello(self, info):
+        return 'Hello from GraphQL!'
 
+schema = Schema(query=Query)
 
-@app.route('/api/stats/summary')
-@handle_errors
-def stats_summary():
-    """Get comprehensive statistics summary"""
-    return jsonify({
-        'stats': PORTFOLIO['stats'],
-        'skills_count': len(PORTFOLIO['skills']),
-        'projects_count': len(PORTFOLIO['products']),
-        'services_count': len(PORTFOLIO['services']),
-        'testimonials_count': len(PORTFOLIO['testimonials']),
-        'case_studies_count': len(PORTFOLIO['case_studies']),
-        'faq_count': len(PORTFOLIO['faq']),
-        'pricing_tiers': len(PORTFOLIO['pricing_plans'])
-    })
+@app.route('/graphql', methods=['GET', 'POST'])
+def graphql():
+    if request.method == 'GET':
+        return render_template('graphql.html')
+    data = request.get_json()
+    result = schema.execute(data['query'])
+    return jsonify(result.data)
 
+# Admin index view
+class MyAdminIndexView(AdminIndexView):
+    @expose('/')
+    @login_required
+    def index(self):
+        if not current_user.is_admin:
+            abort(403)
+        return super().index()
 
-@app.route('/api/health')
-@handle_errors
-def health_check():
-    """Health check endpoint"""
-    return jsonify({
-        'status': 'healthy',
-        'timestamp': datetime.now().isoformat(),
-        'version': '1.0.0'
-    })
+admin.index_view = MyAdminIndexView()
 
-
+# Error handlers
 @app.errorhandler(404)
 def not_found(error):
-    """Handle 404 errors"""
-    logger.warning(f"404 error: {request.url}")
-    return jsonify({'error': 'Not found'}), 404
-
+    return render_template('404.html'), 404
 
 @app.errorhandler(500)
 def internal_error(error):
-    """Handle 500 errors"""
-    logger.error(f"500 error: {str(error)}")
-    return jsonify({'error': 'Internal server error'}), 500
+    db.session.rollback()
+    return render_template('500.html'), 500
 
+# CLI commands
+@app.cli.command('create-admin')
+def create_admin():
+    username = input('Username: ')
+    email = input('Email: ')
+    password = input('Password: ')
+    
+    user = User(username=username, email=email, is_admin=True)
+    user.set_password(password)
+    db.session.add(user)
+    db.session.commit()
+    print('Admin user created')
+
+@app.cli.command('seed-db')
+def seed_db():
+    from models import seed_database
+    seed_database(app)
+
+# Initialize DB
+with app.app_context():
+    db.create_all()
 
 if __name__ == '__main__':
-    # Use PORT environment variable for Cloud Run compatibility
-    port = int(os.environ.get('PORT', 5000))
-    debug_mode = os.environ.get('FLASK_DEBUG', 'False').lower() == 'true'
-    
-    logger.info(f"Starting Flask app on port {port}")
-    app.run(host='0.0.0.0', port=port, debug=debug_mode)
+    app.run(debug=True)
+# ... existing code ...

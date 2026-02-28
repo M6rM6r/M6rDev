@@ -7,52 +7,83 @@ requests==2.31.0
 # Database
 Flask-SQLAlchemy==3.0.5
 alembic==1.13.0
+psycopg2-binary==2.9.9
 
-# Security & Authentication
-bleach==6.1.0
-email-validator==2.1.0
+# Authentication & Security
+Flask-Login==0.6.3
+Flask-WTF==1.2.1
+WTForms==3.1.2
 PyJWT==2.8.0
 cryptography==41.0.7
+bcrypt==4.1.2
+oauthlib==3.2.2
+Flask-OAuthlib==0.9.6
 
-# API & Middleware
+# Admin Panel
+Flask-Admin==1.6.1
+
+# Payments
+stripe==8.2.0
+
+# Background Tasks
+celery==5.3.4
+redis==5.0.1
+
+# Monitoring & Error Tracking
+sentry-sdk[flask]==1.40.0
+
+# API & Documentation
 Flask-CORS==4.0.0
 Flask-Limiter==3.5.0
 Flask-RESTful==0.3.10
+flask-restx==1.3.0
+graphene==3.3
+graphene-sqlalchemy==3.0.0rc1
+
+# Search
+whoosh==2.7.4
+flask-whooshee==0.9.1
+
+# Email & Notifications
+Flask-Mail==0.9.1
 
 # Caching
 Flask-Caching==2.1.0
-redis==5.0.1
 python-memcached==1.59
 
-# Email
-Flask-Mail==0.9.1
+# File Uploads & Images
+Flask-Uploads==0.2.1
+Pillow==10.0.0
 
-# Monitoring & Performance
-psutil==5.9.6
-schedule==1.2.0
+# Internationalization
+Flask-Babel==4.0.0
 
-# Export & Data Processing
-openpyxl==3.1.2
-pandas==2.1.4
-
-# CLI
+# CLI & Utilities
 Click==8.1.7
+schedule==1.2.0
+psutil==5.9.6
 
 # Server
 gunicorn==21.2.0
+eventlet==0.35.2
 
-# Media Processing
-Pillow==10.0.0
-
-# Configuration
-PyYAML==6.0
-
-# Testing
+# Testing & Quality
 pytest==7.4.3
 pytest-cov==4.1.0
 pytest-mock==3.12.0
-
-# Code Quality
+pytest-flask==1.3.0
 flake8==6.1.0
 black==23.12.1
 pylint==3.0.3
+mypy==1.8.0
+
+# Data Processing
+pandas==2.2.0
+openpyxl==3.1.2
+
+# Analytics
+google-analytics-data==0.18.0
+
+# Deployment
+docker==7.0.0
+kubernetes==29.0.0
