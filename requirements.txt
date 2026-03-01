@@ -3,6 +3,7 @@ Flask==2.3.3
 Werkzeug==2.3.7
 python-dotenv==1.0.0
 requests==2.31.0
+Frozen-Flask==1.0.2
 
 # Database
 Flask-SQLAlchemy==3.0.5
