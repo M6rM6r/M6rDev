@@ -1,0 +1,42 @@
+{
+    "name": "M6r Development",
+    "short_name": "M6r",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#000000",
+    "theme_color": "#00FF41",
+    "description": "Professional Software Production and Technical Consultations.",
+    "orientation": "any",
+    "categories": [
+        "business",
+        "developer",
+        "productivity",
+        "security"
+    ],
+    "shortcuts": [
+        {
+            "name": "Technical Consultant",
+            "url": "/#ai",
+            "description": "Quick access to AI consultant"
+        },
+        {
+            "name": "Portfolio",
+            "url": "/#portfolio",
+            "description": "View deployed systems"
+        }
+    ],
+    "icons": [
+        {
+            "src": "favicon.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "favicon.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}

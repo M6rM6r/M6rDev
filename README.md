@@ -1,29 +1,23 @@
-# M6r Portfolio - Professional Software Architecture
+# M6r Development - Professional Software Production
 
-## Domain Infrastructure
-- **Primary Domain:** [www.m6r.dev](https://www.m6r.dev) (Root redirect: m6r.dev → www.m6r.dev)
+## Architecture Matrix
+- **Primary Domain:** [www.m6r.dev](https://www.m6r.dev)
 - **Legacy Domain:** [www.m6r.site](https://www.m6r.site)
-- **Deployment Platform:** Firebase Hosting (Google Cloud)
-- **Backend Architecture:** Flask (Python 3.11)
+- **Engine:** Flutter Web (Multi-Theme Segmented Architecture)
+- **Infrastructure:** Firebase Global Edge Hosting
 
-## System Overview
-High-performance, cross-platform portfolio application integrated with:
-- **Authentication:** Flask-Login with Secure RBAC.
-- **Admin Engine:** Flask-Admin for real-time entity management.
-- **Financial Layer:** Stripe API integration for secure transactions.
-- **Data Query:** GraphQL (Graphene) and RESTful API (Flask-RESTX).
-- **Background Processing:** Celery + Redis for asynchronous task execution.
-- **Reliability:** Sentry SDK for error tracking and system monitoring.
-- **PWA:** Service Worker integration for offline capability and native installability.
+## Core Services
+1.  **Web & Apps Development** (Green Theme) - High-performance digital products.
+2.  **Hacking & Pentesting** (Red Theme) - Specialized security and vulnerability assessments.
+3.  **Hosting Services** (Orange-Purple Theme) - Scalable, secure cloud infrastructure.
 
 ## Technical Specifications
-- **Core:** Flask 2.3.3 / Werkzeug 2.3.7
-- **Database:** SQLAlchemy ORM / PostgreSQL (Prod) / SQLite (Dev)
-- **Caching:** Flask-Caching (Redis/Simple)
-- **Security:** CSRF Protection, JWT Authentication, Rate Limiting (Flask-Limiter)
+- **Build Path:** `flutter_app/build/web`
+- **Deployment Interface:** Firebase Hosting
+- **Management:** `Makefile` standardized CLI
 
 ## Deployment Protocol
-1. `pip install -r requirements.txt`
-2. Configure `.env` (refer to `.env.example`)
-3. `flask create-admin` (Initialize administrative account)
-4. `firebase deploy` (Global distribution)
+1. `cd flutter_app`
+2. `flutter build web --release`
+3. `cd ..`
+4. `firebase deploy`
