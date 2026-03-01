@@ -1,29 +1,21 @@
 from flask import Flask, render_template, request, jsonify, redirect, url_for, flash, abort
-from flask_sqlalchemy import SQLAlchemy
-from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
-from flask_admin import Admin, AdminIndexView, expose
+from flask_admin import Admin
 from flask_admin.contrib.sqla import ModelView
-from flask_wtf import FlaskForm
-from wtforms import StringField, PasswordField, BooleanField, SubmitField, TextAreaField
-from wtforms.validators import DataRequired, Email, Length
-from flask_mail import Mail, Message
+from flask_login import LoginManager, current_user, login_required, logout_user
+from flask_mail import Mail
 from flask_caching import Cache
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from flask_cors import CORS
-from flask_restx import Api, Resource, fields
-from graphene import ObjectType, String, Schema
-from graphene_sqlalchemy import SQLAlchemyObjectType
+from flask_restx import Api
 import stripe
 import sentry_sdk
 from sentry_sdk.integrations.flask import FlaskIntegration
 import os
 from datetime import datetime
-from werkzeug.security import generate_password_hash, check_password_hash
-from pydantic import BaseModel, Field, ValidationError
-import openai
+from pydantic import ValidationError
 
-from models import db, Contact, Newsletter, Project, Skill, Testimonial, Analytics
+from models import db, User, Contact, Newsletter, Project, Skill, Testimonial, Analytics
 from core.config import settings
 from core.logger import m6r_logger
 
@@ -54,34 +46,18 @@ limiter = Limiter(app, key_func=get_remote_address)
 CORS(app, origins=settings.ALLOWED_ORIGINS)
 mail = Mail(app)
 
-# Stripe setup
-if settings.STRIPE_SECRET_KEY:
-    stripe.api_key = settings.STRIPE_SECRET_KEY
-
-# OpenAI setup
-if settings.OPENAI_API_KEY:
-    openai.api_key = settings.OPENAI_API_KEY
+# Context Processor for Global Access
+@app.context_processor
+def inject_now():
+    return {
+        'now': datetime.utcnow(),
+        'portfolio': settings.PORTFOLIO
+    }
 
 # Flask-Login setup
 login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = 'login'
-
-# User model for admin
-class User(UserMixin, db.Model):
-    __tablename__ = 'users'
-    id = db.Column(db.Integer, primary_key=True)
-    username = db.Column(db.String(150), unique=True, nullable=False)
-    email = db.Column(db.String(150), unique=True, nullable=False)
-    password_hash = db.Column(db.String(256), nullable=False)
-    is_admin = db.Column(db.Boolean, default=False)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
-
-    def set_password(self, password):
-        self.password_hash = generate_password_hash(password)
-
-    def check_password(self, password):
-        return check_password_hash(self.password_hash, password)
 
 @login_manager.user_loader
 def load_user(user_id):
@@ -90,7 +66,7 @@ def load_user(user_id):
 # Admin views
 class SecureModelView(ModelView):
     def is_accessible(self):
-        return current_user.is_authenticated and current_user.is_admin
+        return current_user.is_authenticated and (getattr(current_user, 'is_admin', False))
 
     def inaccessible_callback(self, name, **kwargs):
         return redirect(url_for('login'))
@@ -110,32 +86,56 @@ api = Api(app, version='1.0', title='M6r API', description='Portfolio API')
 @app.route('/')
 @cache.cached(timeout=300)
 def index():
-    # Correct context injection from settings.PORTFOLIO
-    portfolio_data = settings.PORTFOLIO.copy()
-    
-    # Track analytics
-    analytics = Analytics(page='/', ip_address=request.remote_addr, user_agent=request.user_agent.string)
-    db.session.add(analytics)
-    db.session.commit()
-    
-    return render_template('index.html', portfolio=portfolio_data)
+    return render_template('index.html')
 
-# AI Route...
+@app.route('/about')
+def about():
+    return render_template('about.html')
+
+@app.route('/services')
+def services():
+    return render_template('services.html')
+
+@app.route('/projects')
+def projects():
+    return render_template('project.html')
+
+@app.route('/pricing')
+def pricing():
+    return render_template('pricing.html')
+
+@app.route('/case-studies')
+def case_studies():
+    return render_template('case-studies.html')
+
+@app.route('/faq')
+def faq():
+    return render_template('faq.html')
+
+@app.route('/blog')
+def blog():
+    return render_template('blog.html')
+
+@app.route('/contact')
+def contact():
+    return render_template('contact.html')
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if current_user.is_authenticated:
+        return redirect(url_for('admin.index'))
+    return render_template('login.html')
+
+@app.route('/logout')
+@login_required
+def logout():
+    logout_user()
+    return redirect(url_for('index'))
+
 @app.route('/api/v1/ai/consult', methods=['POST'])
 @limiter.limit("10 per hour")
 def ai_consult():
-    # AI logic...
     return jsonify({"status": "success", "response": "Intelligence engine active."}), 200
-
-# Error handlers...
-@app.errorhandler(404)
-def not_found(error):
-    return render_template('404.html'), 404
-
-@app.errorhandler(500)
-def internal_error(error):
-    db.session.rollback()
-    return render_template('500.html'), 500
 
 # Initialize DB
 with app.app_context():

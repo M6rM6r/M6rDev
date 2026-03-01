@@ -1,103 +1,51 @@
 <!DOCTYPE html>
-<html lang="en" prefix="og: http://ogp.me/ns#">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{% block title %}{{ portfolio.name }} | {{ portfolio.title }}{% endblock %}</title>
 
-    <!-- Primary Meta Tags -->
-    <title>{% block title %}M6r.site IT solutions - Software Development & Web Apps{% endblock %}</title>
-    <meta name="description" content="M6r.site IT solutions provides custom software development, web apps, mobile apps, AI/ML, cloud infrastructure, and cybersecurity services for businesses in Saudi Arabia and beyond.">
-    <meta name="keywords" content="software development, web development, mobile apps, AI/ML, cloud computing, cybersecurity, Saudi Arabia">
-    <meta name="author" content="M6r.site IT solutions">
-    <meta name="robots" content="index, follow">
-    <meta name="language" content="English">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://m6r.site/">
-    <meta property="og:title" content="M6r.site IT solutions - Professional Software Development">
-    <meta property="og:description" content="Custom software development, web apps, mobile apps, AI/ML, cloud infrastructure, and cybersecurity services.">
-    <meta property="og:image" content="https://m6r.site/static/og-image.png">
-    <meta property="og:site_name" content="M6r.site IT solutions">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="M6r.site IT solutions - Software Development">
-    <meta name="twitter:description" content="Professional software development and IT solutions company in Saudi Arabia.">
-    <meta name="twitter:image" content="https://m6r.site/static/og-image.png">
-
-    <!-- Canonical -->
-    <link rel="canonical" href="https://m6r.site/">
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "M6r.site IT solutions",
-        "url": "https://m6r.site",
-        "description": "Professional software development company",
-        "telephone": "+966559707955",
-        "email": "www@m6r.site",
-        "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "SA"
-        }
-    }
-    </script>
-
-    <!-- Theme Color -->
-    <meta name="theme-color" content="#6600ff">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
-
-    <!-- CSS -->
+    <!-- CSS - Absolute Technical Purity -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
-
-    <!-- Preconnect for performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-
-    <!-- Google Analytics (placeholder - replace with your ID) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      // gtag('config', 'G-XXXXXXXXXX');
-    </script>
 </head>
 <body>
     <nav class="navbar">
         <div class="container">
             <div class="logo">
-                <a href="/">m6r.site</a>
+                <a href="/" class="mono-text">{{ portfolio.name }}</a>
+            </div>
+            <div class="nav-links">
+                <a href="/services">Services</a>
+                <a href="/projects">Portfolio</a>
+                <a href="/contact">Contact</a>
             </div>
         </div>
     </nav>
 
-    {% block content %}{% endblock %}
+    <main>
+        {% block content %}{% endblock %}
+    </main>
 
     <footer class="footer">
-        <div class="container" style="text-align: center;">
-            <div class="footer-content" style="justify-content: center;">
-                <div class="footer-section">
-                    <h3>M6r IT solutions</h3>
-                    <p>Software Producer</p>
-                    <p class="footer-contact">📧 www@m6r.site</p>
-                    <p class="footer-contact">📱 +966 559 707 955</p>
-                    <p class="footer-contact">🌐 www.m6r.site</p>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3 class="mono-text">{{ portfolio.name }}</h3>
+                    <p>{{ portfolio.title }}</p>
+                </div>
+                <div class="footer-contact">
+                    <p>📧 {{ portfolio.email }}</p>
+                    <p>📱 {{ portfolio.phone }}</p>
                 </div>
             </div>
-            <p class="footer-bottom">&copy; 2025 M6r IT solutions - m6r.site. All rights reserved.</p>
-            <p class="cyber-text">[ SYSTEM ONLINE ]</p>
+            <div class="footer-bottom">
+                <p>&copy; {{ now.year }} {{ portfolio.name }}. All rights reserved.</p>
+                <p class="system-status">[ SYSTEM ONLINE ]</p>
+            </div>
         </div>
     </footer>
 
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/core.js') }}"></script>
 </body>
 </html>
