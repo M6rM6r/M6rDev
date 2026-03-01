@@ -10,8 +10,8 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+# lib/ - Blocked Flutter lib, making more specific
+python_lib/
 parts/
 sdist/
 var/
@@ -85,3 +85,6 @@ Thumbs.db
 
 # Keep old files for reference
 app_old.py
+
+# Allow Flutter lib directory
+!flutter_app/lib/

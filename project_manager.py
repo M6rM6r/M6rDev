@@ -3,23 +3,25 @@
 Project Management System
 Complete control and oversight for INTJ/OCPD workflows
 """
-import click
+
+import json
 import os
 import sys
-import json
 from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Optional
 
+import click
+
 
 class ProjectManager:
     """Centralized project management system"""
-    
-    def __init__(self, project_root: str = '.'):
+
+    def __init__(self, project_root: str = "."):
         self.project_root = Path(project_root).absolute()
-        self.config_file = self.project_root / '.project_config.json'
+        self.config_file = self.project_root / ".project_config.json"
         self.load_config()
-    
+
     def load_config(self):
         """Load project configuration"""
         if self.config_file.exists():
@@ -28,53 +30,47 @@ class ProjectManager:
         else:
             self.config = self.default_config()
             self.save_config()
-    
+
     def save_config(self):
         """Save project configuration"""
-        with open(self.config_file, 'w') as f:
+        with open(self.config_file, "w") as f:
             json.dump(self.config, f, indent=2)
-    
+
     def default_config(self) -> Dict:
         """Default configuration"""
         return {
-            'project_name': 'M6r Portfolio',
-            'version': '2.0.0',
-            'python_version': '3.11',
-            'created': datetime.now().isoformat(),
-            'standards_compliant': True,
-            'auto_format': True,
-            'auto_test': True,
-            'strict_mode': True
+            "project_name": "M6r Portfolio",
+            "version": "2.0.0",
+            "python_version": "3.11",
+            "created": datetime.now().isoformat(),
+            "standards_compliant": True,
+            "auto_format": True,
+            "auto_test": True,
+            "strict_mode": True,
         }
-    
+
     def verify_structure(self) -> List[str]:
         """Verify project structure integrity"""
         required_files = [
-            'app.py',
-            'config.py',
-            'models.py',
-            'requirements.txt',
-            'README.md',
-            'STANDARDS.md',
-            'PROJECT_STRUCTURE.md'
+            "app.py",
+            "config.py",
+            "models.py",
+            "requirements.txt",
+            "README.md",
+            "STANDARDS.md",
+            "PROJECT_STRUCTURE.md",
         ]
-        
-        required_dirs = [
-            'static',
-            'templates',
-            'logs',
-            'backups',
-            'docs'
-        ]
-        
+
+        required_dirs = ["static", "templates", "logs", "backups", "docs"]
+
         issues = []
-        
+
         # Check files
         for file in required_files:
             path = self.project_root / file
             if not path.exists():
                 issues.append(f"❌ Missing required file: {file}")
-        
+
         # Check directories
         for dir in required_dirs:
             path = self.project_root / dir
@@ -82,44 +78,44 @@ class ProjectManager:
                 issues.append(f"❌ Missing required directory: {dir}")
                 path.mkdir(exist_ok=True)
                 issues.append(f"✅ Created directory: {dir}")
-        
+
         return issues
-    
+
     def analyze_complexity(self) -> Dict:
         """Analyze project complexity"""
         stats = {
-            'total_files': 0,
-            'total_lines': 0,
-            'python_files': 0,
-            'test_files': 0,
-            'doc_files': 0
+            "total_files": 0,
+            "total_lines": 0,
+            "python_files": 0,
+            "test_files": 0,
+            "doc_files": 0,
         }
-        
-        for file in self.project_root.rglob('*'):
-            if file.is_file() and not any(p in str(file) for p in ['.venv', '__pycache__', '.git']):
-                stats['total_files'] += 1
-                
-                if file.suffix == '.py':
-                    stats['python_files'] += 1
-                    if 'test_' in file.name:
-                        stats['test_files'] += 1
-                    
+
+        for file in self.project_root.rglob("*"):
+            if file.is_file() and not any(p in str(file) for p in [".venv", "__pycache__", ".git"]):
+                stats["total_files"] += 1
+
+                if file.suffix == ".py":
+                    stats["python_files"] += 1
+                    if "test_" in file.name:
+                        stats["test_files"] += 1
+
                     try:
-                        with open(file, 'r', encoding='utf-8') as f:
-                            stats['total_lines'] += len(f.readlines())
+                        with open(file, "r", encoding="utf-8") as f:
+                            stats["total_lines"] += len(f.readlines())
                     except:
                         pass
-                
-                elif file.suffix == '.md':
-                    stats['doc_files'] += 1
-        
+
+                elif file.suffix == ".md":
+                    stats["doc_files"] += 1
+
         return stats
-    
+
     def generate_report(self) -> str:
         """Generate comprehensive project report"""
         stats = self.analyze_complexity()
         issues = self.verify_structure()
-        
+
         report = f"""
 ╔════════════════════════════════════════════════════════════════╗
 ║              M6r Portfolio - Project Status Report             ║
@@ -148,14 +144,14 @@ Auto-testing:       {'✅ Enabled' if self.config['auto_test'] else '❌ Disable
 Strict Mode:        {'✅ Enabled' if self.config['strict_mode'] else '❌ Disabled'}
 
 """
-        
+
         if issues:
             report += f"\n🚨 Structure Issues\n{'─' * 64}\n"
             for issue in issues:
                 report += f"{issue}\n"
         else:
             report += f"\n✅ No structural issues found\n"
-        
+
         return report
 
 
@@ -177,7 +173,7 @@ def verify():
     """Verify project structure and integrity"""
     manager = ProjectManager()
     issues = manager.verify_structure()
-    
+
     if not issues:
         click.echo("✅ All checks passed - project structure is valid")
     else:
@@ -187,11 +183,11 @@ def verify():
 
 
 @pm.command()
-@click.option('--strict/--no-strict', default=True)
+@click.option("--strict/--no-strict", default=True)
 def validate(strict):
     """Validate all code and configuration"""
     click.echo("🔍 Running comprehensive validation...\n")
-    
+
     # 1. Structure check
     click.echo("1️⃣  Checking project structure...")
     manager = ProjectManager()
@@ -200,15 +196,15 @@ def validate(strict):
         click.echo("   ✅ Structure valid\n")
     else:
         click.echo(f"   ⚠️  {len(issues)} issues found\n")
-    
+
     # 2. Python syntax check
     click.echo("2️⃣  Checking Python syntax...")
-    result = os.system('python -m py_compile app.py 2>/dev/null')
+    result = os.system("python -m py_compile app.py 2>/dev/null")
     if result == 0:
         click.echo("   ✅ Syntax valid\n")
     else:
         click.echo("   ❌ Syntax errors found\n")
-    
+
     # 3. Import check
     click.echo("3️⃣  Checking imports...")
     result = os.system('python -c "import app" 2>/dev/null')
@@ -216,14 +212,14 @@ def validate(strict):
         click.echo("   ✅ Imports valid\n")
     else:
         click.echo("   ⚠️  Import warnings (check dependencies)\n")
-    
+
     # 4. Standards compliance
     click.echo("4️⃣  Checking standards compliance...")
-    if manager.config['standards_compliant']:
+    if manager.config["standards_compliant"]:
         click.echo("   ✅ Standards compliant\n")
     else:
         click.echo("   ❌ Not compliant\n")
-    
+
     click.echo("✅ Validation complete")
 
 
@@ -231,23 +227,23 @@ def validate(strict):
 def organize():
     """Organize project files logically"""
     click.echo("📁 Organizing project structure...")
-    
-    project_root = Path('.')
-    
+
+    project_root = Path(".")
+
     # Create logical folders
     folders = {
-        'docs': ['*.md'],
-        'config': ['.env*', '*.yaml', '*.yml'],
-        'logs': ['*.log'],
-        'backups': ['backup_*', '*.backup']
+        "docs": ["*.md"],
+        "config": [".env*", "*.yaml", "*.yml"],
+        "logs": ["*.log"],
+        "backups": ["backup_*", "*.backup"],
     }
-    
+
     organized = 0
-    
+
     for folder, patterns in folders.items():
         folder_path = project_root / folder
         folder_path.mkdir(exist_ok=True)
-        
+
         for pattern in patterns:
             for file in project_root.glob(pattern):
                 if file.is_file() and file.parent == project_root:
@@ -256,7 +252,7 @@ def organize():
                         # Don't actually move, just report
                         click.echo(f"  📄 Would move: {file.name} → {folder}/")
                         organized += 1
-    
+
     if organized > 0:
         click.echo(f"\n✅ {organized} files would be organized")
         click.echo("⚠️  Run with --execute flag to perform actual moves")
@@ -265,14 +261,14 @@ def organize():
 
 
 @pm.command()
-@click.option('--output', default='PROJECT_ANALYSIS.md')
+@click.option("--output", default="PROJECT_ANALYSIS.md")
 def analyze(output):
     """Generate detailed project analysis"""
     click.echo("📊 Analyzing project...")
-    
+
     manager = ProjectManager()
     stats = manager.analyze_complexity()
-    
+
     analysis = f"""# Project Analysis Report
 
 **Generated**: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
@@ -301,23 +297,23 @@ def analyze(output):
 ## Recommendations
 
 """
-    
+
     # Generate recommendations
-    if stats['test_files'] < stats['python_files'] * 0.5:
+    if stats["test_files"] < stats["python_files"] * 0.5:
         analysis += "⚠️  Consider adding more test coverage\n"
-    
-    if stats['doc_files'] < 5:
+
+    if stats["doc_files"] < 5:
         analysis += "⚠️  Add more documentation files\n"
-    
-    if stats['total_lines'] / max(stats['python_files'], 1) > 500:
+
+    if stats["total_lines"] / max(stats["python_files"], 1) > 500:
         analysis += "⚠️  Consider splitting large modules\n"
-    
+
     analysis += "\n✅ Analysis complete\n"
-    
+
     # Save report
-    with open(output, 'w') as f:
+    with open(output, "w") as f:
         f.write(analysis)
-    
+
     click.echo(f"✅ Analysis saved to {output}")
     click.echo(analysis)
 
@@ -326,19 +322,19 @@ def analyze(output):
 def health():
     """Run comprehensive health check"""
     click.echo("🏥 Running health check...\n")
-    
+
     checks = [
         ("Project structure", lambda: len(ProjectManager().verify_structure()) == 0),
-        ("Python syntax", lambda: os.system('python -m py_compile app.py 2>/dev/null') == 0),
-        ("Requirements file", lambda: Path('requirements.txt').exists()),
-        ("Documentation", lambda: Path('README.md').exists() and Path('STANDARDS.md').exists()),
-        ("Tests", lambda: Path('test_app.py').exists()),
-        ("Configuration", lambda: Path('config.py').exists()),
+        ("Python syntax", lambda: os.system("python -m py_compile app.py 2>/dev/null") == 0),
+        ("Requirements file", lambda: Path("requirements.txt").exists()),
+        ("Documentation", lambda: Path("README.md").exists() and Path("STANDARDS.md").exists()),
+        ("Tests", lambda: Path("test_app.py").exists()),
+        ("Configuration", lambda: Path("config.py").exists()),
     ]
-    
+
     passed = 0
     total = len(checks)
-    
+
     for check_name, check_func in checks:
         try:
             result = check_func()
@@ -347,12 +343,12 @@ def health():
         except:
             status = "❌"
             result = False
-        
+
         click.echo(f"{status} {check_name}")
-    
+
     click.echo(f"\n{'─' * 40}")
     click.echo(f"Health Score: {passed}/{total} ({passed/total*100:.0f}%)")
-    
+
     if passed == total:
         click.echo("✅ System healthy")
     elif passed >= total * 0.8:
@@ -362,44 +358,44 @@ def health():
 
 
 @pm.command()
-@click.option('--format', type=click.Choice(['json', 'text', 'markdown']), default='text')
+@click.option("--format", type=click.Choice(["json", "text", "markdown"]), default="text")
 def inventory(format):
     """Generate complete project inventory"""
     click.echo("📋 Generating inventory...\n")
-    
-    project_root = Path('.')
+
+    project_root = Path(".")
     inventory = {
-        'python_modules': [],
-        'documentation': [],
-        'configuration': [],
-        'templates': [],
-        'static_assets': [],
-        'tests': []
+        "python_modules": [],
+        "documentation": [],
+        "configuration": [],
+        "templates": [],
+        "static_assets": [],
+        "tests": [],
     }
-    
+
     # Scan project
-    for file in project_root.rglob('*'):
-        if file.is_file() and not any(p in str(file) for p in ['.venv', '__pycache__', '.git']):
+    for file in project_root.rglob("*"):
+        if file.is_file() and not any(p in str(file) for p in [".venv", "__pycache__", ".git"]):
             rel_path = str(file.relative_to(project_root))
-            
-            if file.suffix == '.py':
-                if 'test_' in file.name:
-                    inventory['tests'].append(rel_path)
+
+            if file.suffix == ".py":
+                if "test_" in file.name:
+                    inventory["tests"].append(rel_path)
                 else:
-                    inventory['python_modules'].append(rel_path)
-            elif file.suffix == '.md':
-                inventory['documentation'].append(rel_path)
-            elif file.suffix in ['.yaml', '.yml', '.json', '.env']:
-                inventory['configuration'].append(rel_path)
-            elif file.suffix in ['.html', '.jinja2']:
-                inventory['templates'].append(rel_path)
-            elif file.suffix in ['.css', '.js', '.png', '.jpg', '.svg']:
-                inventory['static_assets'].append(rel_path)
-    
+                    inventory["python_modules"].append(rel_path)
+            elif file.suffix == ".md":
+                inventory["documentation"].append(rel_path)
+            elif file.suffix in [".yaml", ".yml", ".json", ".env"]:
+                inventory["configuration"].append(rel_path)
+            elif file.suffix in [".html", ".jinja2"]:
+                inventory["templates"].append(rel_path)
+            elif file.suffix in [".css", ".js", ".png", ".jpg", ".svg"]:
+                inventory["static_assets"].append(rel_path)
+
     # Output
-    if format == 'json':
+    if format == "json":
         click.echo(json.dumps(inventory, indent=2))
-    elif format == 'markdown':
+    elif format == "markdown":
         md = "# Project Inventory\n\n"
         for category, files in inventory.items():
             md += f"## {category.replace('_', ' ').title()}\n\n"
@@ -416,5 +412,5 @@ def inventory(format):
                 click.echo(f"  ... and {len(files) - 5} more")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     pm()

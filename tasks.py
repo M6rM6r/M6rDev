@@ -1,5 +1,5 @@
 python
-from celery_app import send_email_notification, process_payment_webhook
+from celery_app import process_payment_webhook, send_email_notification
 
 # Example usage:
 # send_email_notification.delay('user@example.com', 'Subject', 'Body')

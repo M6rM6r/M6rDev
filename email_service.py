@@ -1,9 +1,11 @@
 """
 Email notification system for M6r Portfolio
 """
-from flask_mail import Mail, Message
-from flask import render_template_string
+
 import logging
+
+from flask import render_template_string
+from flask_mail import Mail, Message
 
 logger = logging.getLogger(__name__)
 
@@ -147,19 +149,19 @@ def send_contact_notification(name, email, message, timestamp):
             name=name,
             email=email,
             message=message,
-            timestamp=timestamp
+            timestamp=timestamp,
         )
-        
+
         msg = Message(
-            subject=f'New Contact Form Submission from {name}',
-            recipients=[mail.app.config.get('ADMIN_EMAIL')],
-            html=html_body
+            subject=f"New Contact Form Submission from {name}",
+            recipients=[mail.app.config.get("ADMIN_EMAIL")],
+            html=html_body,
         )
-        
+
         mail.send(msg)
         logger.info(f"Contact notification sent for {email}")
         return True
-        
+
     except Exception as e:
         logger.error(f"Failed to send contact notification: {str(e)}")
         return False
@@ -171,21 +173,15 @@ def send_contact_confirmation(name, email, message):
     """
     try:
         html_body = render_template_string(
-            CONTACT_CONFIRMATION_TEMPLATE,
-            name=name,
-            message=message
+            CONTACT_CONFIRMATION_TEMPLATE, name=name, message=message
         )
-        
-        msg = Message(
-            subject='Thank you for contacting M6r',
-            recipients=[email],
-            html=html_body
-        )
-        
+
+        msg = Message(subject="Thank you for contacting M6r", recipients=[email], html=html_body)
+
         mail.send(msg)
         logger.info(f"Contact confirmation sent to {email}")
         return True
-        
+
     except Exception as e:
         logger.error(f"Failed to send contact confirmation: {str(e)}")
         return False
@@ -197,17 +193,13 @@ def send_newsletter_welcome(email):
     """
     try:
         html_body = render_template_string(NEWSLETTER_WELCOME_TEMPLATE)
-        
-        msg = Message(
-            subject='Welcome to M6r Newsletter!',
-            recipients=[email],
-            html=html_body
-        )
-        
+
+        msg = Message(subject="Welcome to M6r Newsletter!", recipients=[email], html=html_body)
+
         mail.send(msg)
         logger.info(f"Newsletter welcome sent to {email}")
         return True
-        
+
     except Exception as e:
         logger.error(f"Failed to send newsletter welcome: {str(e)}")
         return False
@@ -219,26 +211,18 @@ def send_bulk_newsletter(subject, content, subscribers):
     """
     success_count = 0
     failed_count = 0
-    
+
     for subscriber in subscribers:
         try:
-            msg = Message(
-                subject=subject,
-                recipients=[subscriber],
-                html=content
-            )
-            
+            msg = Message(subject=subject, recipients=[subscriber], html=content)
+
             mail.send(msg)
             success_count += 1
-            
+
         except Exception as e:
-            logger.error(
-                f"Failed to send newsletter to {subscriber}: {str(e)}"
-            )
+            logger.error(f"Failed to send newsletter to {subscriber}: {str(e)}")
             failed_count += 1
-    
-    logger.info(
-        f"Newsletter sent: {success_count} success, {failed_count} failed"
-    )
-    
+
+    logger.info(f"Newsletter sent: {success_count} success, {failed_count} failed")
+
     return success_count, failed_count
