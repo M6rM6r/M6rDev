@@ -36,8 +36,8 @@ class Config:
     ADMIN_EMAIL = os.environ.get("ADMIN_EMAIL", "www@m6r.site")
 
     # Portfolio Owner Info
-    OWNER_NAME = "M6r IT solutions"
-    OWNER_TITLE = "Software Producer"
+    OWNER_NAME = "M6r Development"
+    OWNER_TITLE = "Software Production"
     OWNER_EMAIL = "www@m6r.site"
     OWNER_PHONE = "+966 559 707 955"
     OWNER_WEBSITE = "www.m6r.dev"  # Primary domain
@@ -68,9 +68,9 @@ class Config:
     JSON_SORT_KEYS = False
 
     PORTFOLIO = {
-        "name": "M6r IT solutions",
-        "title": "Software Producer",
-        "bio": "Building digital experiences with cutting-edge technology",
+        "name": "M6r Development",
+        "title": "Software Production",
+        "bio": "",
         "email": "www@m6r.site",
         "phone": "+966 559 707 955",
         "website": "www.m6r.dev",
@@ -267,39 +267,24 @@ class Config:
         "services": [
             {
                 "icon": "⚡",
-                "title": "Web Development",
-                "description": "Modern web applications",
-                "features": ["React", "Flask"],
+                "title": "Web & Apps Development",
+                "description": "Modern web and mobile applications",
+                "features": ["React", "Flask", "Flutter"],
+                "theme": "green",
             },
             {
-                "icon": "🤖",
-                "title": "AI Integration",
-                "description": "ML solutions",
-                "features": ["ML Models", "NLP"],
-            },
-            {
-                "icon": "📱",
-                "title": "Mobile Apps",
-                "description": " Cross-platform apps",
-                "features": ["iOS", "Android"],
-            },
-            {
-                "icon": "🔧",
-                "title": "Custom Tools",
-                "description": "Tailored solutions",
-                "features": ["APIs", "Automation"],
-            },
-            {
-                "icon": "🎨",
-                "title": "UI/UX Design",
-                "description": "Modern interface design",
-                "features": ["Figma", "Prototyping"],
+                "icon": "🛡️",
+                "title": "Hacking & Pentesting",
+                "description": "Security audits and penetration testing",
+                "features": ["Security Audits", "Vulnerability Assessment"],
+                "theme": "red",
             },
             {
                 "icon": "☁️",
-                "title": "Cloud & DevOps",
-                "description": "Deployment management",
-                "features": ["Docker", "CI/CD"],
+                "title": "Hosting Services",
+                "description": "Secure and scalable hosting solutions",
+                "features": ["Cloud Hosting", "Domain Management"],
+                "theme": "orange-purple",
             },
         ],
     }

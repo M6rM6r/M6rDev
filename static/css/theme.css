@@ -4,68 +4,96 @@
  */
 
 :root {
-    /* Color Palette - Matrix Spectrum */
-    --primary-core: #00ff41;
-    --primary-glow: rgba(0, 255, 65, 0.2);
-    --primary-dim: #00330d;
+    /* Base - Absolute Black */
+    --surface-0: #000000;
+    --surface-1: #050505;
+    --surface-2: #101010;
 
-    /* Neutral Palette */
-    --surface-0: #050505;
-    --surface-1: #0d0d0d;
-    --surface-2: #1a1a1a;
-    --surface-3: #262626;
+    /* Theme: Green (Web & Apps) */
+    --green-core: #00ff41;
+    --green-glow: rgba(0, 255, 65, 0.2);
+    --green-dim: #00330d;
 
-    /* Typography Colors */
+    /* Theme: Red (Hacking & Pentesting) */
+    --red-core: #ff0000;
+    --red-glow: rgba(255, 0, 0, 0.2);
+    --red-dim: #330000;
+
+    /* Theme: Orange-Purple (Hosting) */
+    --orange-purple-core: linear-gradient(135deg, #ff8c00 0%, #8a2be2 100%);
+    --orange-purple-glow: rgba(138, 43, 226, 0.2);
+
+    /* Default UI Tokens */
+    --primary-core: var(--green-core);
+    --primary-glow: var(--green-glow);
+
+    /* Typography */
     --text-main: #e0e0e0;
     --text-dim: #888888;
-    --text-muted: #4a4a4a;
-    --text-accent: var(--primary-core);
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-sans: 'Inter', sans-serif;
 
-    /* Layout Tokens */
-    --container-max: 1200px;
-    --gutter: 1.5rem;
-    --radius-sm: 2px;
-    --radius-md: 4px;
-
-    /* Animation Tokens */
+    /* Animation */
     --transition-sharp: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-
-    /* Depth Tokens */
-    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.5);
-    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.8);
-
-    /* Font Stacks */
-    --font-mono: 'JetBrains Mono', 'Fira Code', 'IBM Plex Mono', monospace;
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-/* Base System Styles */
 body {
     background-color: var(--surface-0);
     color: var(--text-main);
     font-family: var(--font-sans);
     line-height: 1.6;
     margin: 0;
-    -webkit-font-smoothing: antialiased;
 }
 
+/* Service Card Themes */
 .system-card {
     background: var(--surface-1);
-    border: 1px solid rgba(0, 255, 65, 0.1);
-    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
     padding: 2rem;
     transition: var(--transition-sharp);
 }
 
-.system-card:hover {
-    border-color: var(--primary-core);
-    box-shadow: 0 0 15px var(--primary-glow);
+/* Web & Apps Development Theme */
+.theme-green {
+    border-color: rgba(0, 255, 65, 0.1);
+}
+.theme-green:hover {
+    border-color: var(--green-core);
+    box-shadow: 0 0 15px var(--green-glow);
+}
+.theme-green .service-icon {
+    color: var(--green-core);
+}
+
+/* Hacking & Pentesting Theme */
+.theme-red {
+    border-color: rgba(255, 0, 0, 0.1);
+}
+.theme-red:hover {
+    border-color: var(--red-core);
+    box-shadow: 0 0 15px var(--red-glow);
+}
+.theme-red .service-icon {
+    color: var(--red-core);
+}
+
+/* Hosting Services Theme */
+.theme-orange-purple {
+    border-color: rgba(138, 43, 226, 0.1);
+}
+.theme-orange-purple:hover {
+    border-image: var(--orange-purple-core) 1;
+    box-shadow: 0 0 15px var(--orange-purple-glow);
+}
+.theme-orange-purple .service-icon {
+    background: var(--orange-purple-core);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .mono-text {
     font-family: var(--font-mono);
-    color: var(--primary-core);
 }
 
 .glow-btn {
@@ -75,13 +103,6 @@ body {
     padding: 0.75rem 1.5rem;
     font-family: var(--font-mono);
     text-transform: uppercase;
-    letter-spacing: 0.1em;
     cursor: pointer;
     transition: var(--transition-sharp);
-}
-
-.glow-btn:hover {
-    background: var(--primary-core);
-    color: var(--surface-0);
-    box-shadow: 0 0 20px var(--primary-glow);
 }
